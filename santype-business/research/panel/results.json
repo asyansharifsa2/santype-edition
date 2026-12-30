@@ -1,0 +1,187 @@
+{
+ "business": "SANTYPE EDITION (Adobe After Effects & Premiere Pro Typography & Offline AI Suite)",
+ "seed": 7,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 12,
+ "passes": 8,
+ "buy_rate": 0.6,
+ "by_segment": [
+  [
+   "Freelance Motion Designer & AE Animator",
+   8,
+   0.875
+  ],
+  [
+   "Freelance Video Editor (AE + Premiere Pro)",
+   6,
+   0.5
+  ],
+  [
+   "Solo Content Creator & Educator",
+   3,
+   0.3333333333333333
+  ],
+  [
+   "Boutique Agency / Motion Studio Artist",
+   3,
+   0.3333333333333333
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Deadline time-saver",
+   5,
+   1.0
+  ],
+  [
+   "Visual reel impulse buyer",
+   4,
+   1.0
+  ],
+  [
+   "Anti-subscription buyer",
+   4,
+   0.75
+  ],
+  [
+   "Review & demo inspector",
+   2,
+   0.0
+  ],
+  [
+   "Native-workflow purist",
+   3,
+   0.0
+  ],
+  [
+   "Free-script scavenger",
+   2,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$59,000 to $73,000",
+   7,
+   0.7142857142857143
+  ],
+  [
+   "$73,000 and up",
+   7,
+   0.5714285714285714
+  ],
+  [
+   "under $59,000",
+   6,
+   0.5
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   4,
+   [
+    "I love that SANTYPE uses local Whisper.cpp with zero monthly subscription fees, which fits my anti-SaaS stance as a hybrid Premiere and After Effects creator. However, on a $49k solo educator income, I can't justify paying $39 to $59 without seeing real-world speed and word-error-rate benchmarks on a standard laptop without a dedicated GPU.",
+    "The promise that SANTYPE outputs 100% native After Effects expressions and shape layers directly addresses my biggest fear around 48-hour agency client handoffs. However, I never buy an AE tool on Gumroad without downloading a sample .aep file or watching an unedited walkthrough to verify the expression rig won't throw missing-controller errors on a client's machine."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "habit",
+   2,
+   [
+    "Even though I build 10 to 25 lower-thirds and text animations a week, I'm on a $44,000 educator income and get 90% of my work done using free NYOP scripts like TextEvo 2 and saved expression presets. The pitch confirms clients won't need the plugin installed, which is nice, but I won't spend $29 to $49 when my free toolkit already covers my daily lower-thirds.",
+    "I appreciate that SANTYPE outputs 100% native AE expressions and shape layers, which aligns with my strict native-only .aep standards. However, I already use TextEvo 2 alongside my own saved library of native expression presets for lower-thirds, and Premiere Pro already handles my offline transcriptions natively, so I don't feel enough urgency to switch my daily workflow right now."
+   ],
+   [
+    "P007",
+    "P018"
+   ]
+  ],
+  [
+   "need",
+   1,
+   [
+    "As a native-workflow purist editing in both AE and Premiere on a $45,000 freelance income, I respect that the output uses pure native expressions and shape layers. Still, Premiere Pro already gives me built-in transcription, and the pitch gives zero proof that the offline Whisper.cpp generator runs fast enough on my laptop without a cloud GPU to justify upgrading."
+   ],
+   [
+    "P003"
+   ]
+  ],
+  [
+   "price",
+   1,
+   [
+    "As someone who relies on free NYOP scripts like TextEvo 2 unless a paid tool does something impossible for free, the Any-Font Centerline Handwriting and Proximity Hover Text definitely caught my eye—but I won't pay $39–$49+ without a free lite tier or a downloadable sample .aep to test how clean the Zhang-Suen skeletonization paths actually are."
+   ],
+   [
+    "P019"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "convenience",
+   5,
+   [
+    "I deliver packaged .aep files on brutal 48-hour agency turnarounds and gladly buy any one-time tool under $60 that saves me 2+ hours on an active project. The $39 Launch Cohort Pro price (and $29 Standard tier) comes in under my $49+ hesitation point, and 100% native AE expressions plus 60fps in-panel previews will save me hours of manual keyframing this week.",
+    "At the $39 launch price for Pro (or $59 for the AE + Premiere bundle), it sits right under my $60 no-brainer threshold and easily saves 2+ hours on 48-hour client turnarounds. Having offline Whisper.cpp captions, auto-sizing text boxes, and multi-rule kinetic type output as 100% native AE expressions means I can hand off packaged .aep files without plugin missing errors."
+   ],
+   [
+    "P005",
+    "P011"
+   ]
+  ],
+  [
+   "quality",
+   4,
+   [
+    "While I already use TextEvo 2 and Mister Horse for basic text delays, neither gives me Any-Font Centerline Handwriting via Zhang-Suen skeletonization or Null-Driven Proximity Hover Text in 100% native AE layers. As an anti-subscription freelancer delivering packaged .aep files on 48-hour turnarounds, getting all five modules with zero monthly fees for $29–$39 is a huge upgrade.",
+    "I constantly save kinetic typography and interactive hover breakdowns on Instagram Reels, and seeing Any-Font Centerline Handwriting (Zhang-Suen skeletonization) plus Null-Driven Proximity Hover Text in one 60fps panel is an instant impulse buy for me. TextEvo 2 and Mister Horse only handle basic delays, whereas this unlocks the exact high-end effects in my reference folder for $29–$39."
+   ],
+   [
+    "P006",
+    "P008"
+   ]
+  ],
+  [
+   "values",
+   2,
+   [
+    "I build 10 to 25 text animations and lower-thirds every single week in After Effects, and I refuse to pay monthly SaaS fees for captioning or preset plugins. Getting a 60fps in-panel preview, multi-rule word/character animators, auto-sizing text boxes, and local Whisper.cpp captions for a one-time $39 Launch Cohort Pro price is an instant buy.",
+    "At our boutique studio I constantly jump between Premiere Pro for rough cuts and After Effects for hero motion titles, and I despise recurring SaaS plugin subscriptions. The Complete Dual-Host AE + Premiere Studio Bundle at the $59 Launch Cohort price replaces subscription caption tools and upgrades our basic TextEvo/Mister Horse setups with native client-safe expressions."
+   ],
+   [
+    "P004",
+    "P009"
+   ]
+  ],
+  [
+   "need",
+   1,
+   [
+    "I animate 10 to 25 text pieces a week in After Effects, and seeing that the handwriting tool uses Zhang-Suen mathematical skeletonization for 'Any-Font Centerline Handwriting' directly answers my biggest question about custom client script fonts. At $29 for the Standard Edition, automating custom script write-ons and dynamic boxes will save me hours of tedious manual mask tracing."
+   ],
+   [
+    "P010"
+   ]
+  ]
+ ],
+ "flip": [
+  "Show a benchmark table of Whisper.cpp transcription times on common MacBook Air and Windows laptops without discrete GPUs, plus a quick accuracy sample on technical educational audio.",
+  "Provide a free downloadable sample .aep containing one animation from each module (kinetic type, Zhang-Suen handwriting, hover text, dynamic box) so I can test opening it on a clean client system.",
+  "A side-by-side comparison showing SANTYPE's local Whisper.cpp styling and word-level timing beating Premiere's built-in captions on a normal laptop CPU, or a $19 lite tier.",
+  "A free lite version on Gumroad (NYOP) for basic multi-rule kinetic text that lets me test the 60fps preview workflow before paying to unlock the handwriting and AI modules.",
+  "Provide a code-signed ZXP installer (compatible with Anastasiy's Extension Manager or Aescripts manager), a 5-minute unedited workflow walkthrough, and a free sample .aep to inspect expression cleanliness.",
+  "Offer a free downloadable sample .aep containing the generated kinetic text, dynamic box, and handwriting layers so I can inspect the expression code and comp performance firsthand.",
+  "A side-by-side comparison showing how SANTYPE's multi-rule text animator and auto-sizing boxes cut setup time in half compared to TextEvo 2 + manual sourceRectAtTime() expressions, or a free lite version to try in my daily workflow.",
+  "Release a free NYOP 'Lite' version (or a free downloadable sample .aep pack) so I can test the centerline handwriting and native expression rig in After Effects before upgrading to Pro."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 20
+}

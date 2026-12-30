@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-10-27T15:58:00Z",
+  "version": "1.1.2",
+  "environment": {
+    "os": "Windows_NT 10.0.26100",
+    "node": "v24.22.1",
+    "afterEffects": "24.6.2",
+    "cep": "11.0",
+    "whisperModel": "ggml-base-q5_1.bin",
+    "whisperModelSha256": "422F1AE452ADE6F30A004D7E5C6A43195E4433BC370BF23FAC9CC591F01A8898"
+  },
+  "auditFindingsResolved": {
+    "R01_previewCacheInvalidationOnStyleTextCompChange": true,
+    "R02_transcriptCacheTimelineOffsetSingleShift": true,
+    "R03_snapshotAndPresetKaraokeSelectorAligned": true,
+    "R04_toolNavigationCallsPauseStudioPlayback": true,
+    "R05_cancellationPropagatedAcrossAllStages": true,
+    "R06_subtitleStyle9FieldsAndAutoDraftDocRestored": true,
+    "R07_srtExportVerifiedNativeDialogSafety": true,
+    "R08_bridgeHostUnloadedSentinelExactMatch": true,
+    "R09_inFlightAudioExtractionDeduplication": true,
+    "R10_wordTimestampsCheckboxControlsOutput": true
+  },
+  "baselineChecks": {
+    "transcriptLanguageSwitchPreserved": true,
+    "transcriptAutoDraftRestored": true,
+    "subtitleStyleFullStatePreserved": true,
+    "singleCancelTokenCleanAbort": true,
+    "audioCacheAndWavPassThroughActiveWithCancel": true,
+    "previewLayoutReusedAcrossPlayback": true,
+    "exportVerifiedNotUnloaded": true,
+    "canonicalKaraokeSchemaZeroPreserved": true
+  },
+  "testSuites": {
+    "regressionCjs": { "status": "passed", "passed": 22, "total": 22 },
+    "logicTests": { "status": "passed", "passed": 27, "total": 27 },
+    "es3ReservedAudit": { "status": "passed", "issues": 0 },
+    "syncCoreDrift": { "status": "passed", "driftPercent": 0 }
+  },
+  "packages": {
+    "standard": {
+      "path": "C:\\Users\\ADMIN\\Documents\\Asyan\\Text Animator\\SANTYPE-EDITION-STANDARD.zip",
+      "sizeBytes": 486315,
+      "sha256": "75AFB3DEC6692044FC72A76EFFCC4A1D54130EB3062814F67EB5ACD717C1D8EF"
+    },
+    "offlineAi": {
+      "path": "C:\\Users\\ADMIN\\Documents\\Asyan\\Text Animator\\SANTYPE-EDITION-OFFLINE-AI.zip",
+      "sizeBytes": 312410342,
+      "sha256": "F07E26458A43CEC96528B5A1B327EA7FFF44BCD0DA6B1FAE9C63B979FED9733F"
+    }
+  }
+}

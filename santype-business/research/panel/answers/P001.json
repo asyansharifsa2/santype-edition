@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I love that SANTYPE uses local Whisper.cpp with zero monthly subscription fees, which fits my anti-SaaS stance as a hybrid Premiere and After Effects creator. However, on a $49k solo educator income, I can't justify paying $39 to $59 without seeing real-world speed and word-error-rate benchmarks on a standard laptop without a dedicated GPU.",
+  "objection": "The pitch names Local Whisper.cpp, but it doesn't tell me which Whisper model sizes are bundled, how much RAM it eats, or how long a 10-minute educational video takes to transcribe on a mid-range laptop CPU.",
+  "would_change_my_mind": "Show a benchmark table of Whisper.cpp transcription times on common MacBook Air and Windows laptops without discrete GPUs, plus a quick accuracy sample on technical educational audio.",
+  "price_too_cheap": 15,
+  "price_cheap": 29,
+  "price_expensive": 49,
+  "price_too_expensive": 69
+}

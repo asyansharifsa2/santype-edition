@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "values",
+  "reason": "At our boutique studio I constantly jump between Premiere Pro for rough cuts and After Effects for hero motion titles, and I despise recurring SaaS plugin subscriptions. The Complete Dual-Host AE + Premiere Studio Bundle at the $59 Launch Cohort price replaces subscription caption tools and upgrades our basic TextEvo/Mister Horse setups with native client-safe expressions.",
+  "objection": "Since we already use TextEvo 2 and Mister Horse for routine text pops, the Premiere Pro integration and advanced AE modules (handwriting, proximity hover, dynamic boxes) need to feel seamless across both hosts.",
+  "would_change_my_mind": "If the Premiere Pro panel feels like a watered-down wrapper compared to the After Effects panel or requires complex manual workarounds to transfer captions, it would undercut the Dual-Host bundle value.",
+  "price_too_cheap": 29,
+  "price_cheap": 49,
+  "price_expensive": 69,
+  "price_too_expensive": 99
+}

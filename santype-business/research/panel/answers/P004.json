@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "values",
+  "reason": "I build 10 to 25 text animations and lower-thirds every single week in After Effects, and I refuse to pay monthly SaaS fees for captioning or preset plugins. Getting a 60fps in-panel preview, multi-rule word/character animators, auto-sizing text boxes, and local Whisper.cpp captions for a one-time $39 Launch Cohort Pro price is an instant buy.",
+  "objection": "I'm still slightly curious how fast local Whisper.cpp runs on longer 20-minute educational timelines without a cloud GPU, though at $39 one-time the typography and dynamic box modules alone pay for themselves in week one.",
+  "would_change_my_mind": "If the local Whisper.cpp model stalls After Effects' UI thread during transcription or produces poorly synced word timestamps, I would ask for an update or refund.",
+  "price_too_cheap": 19,
+  "price_cheap": 39,
+  "price_expensive": 59,
+  "price_too_expensive": 79
+}

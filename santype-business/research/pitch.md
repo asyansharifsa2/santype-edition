@@ -1,0 +1,4 @@
+SANTYPE EDITION v1.1.2 — The All-in-One Kinetic Typography, Centerline Handwriting, Hover Reactive Text, Dynamic Box & 100% Offline AI Subtitle Plugin for Adobe After Effects (2022–2026) and Premiere Pro (14.0–2026).
+Preview every animation at 60fps inside the panel before touching your timeline, and output 100% native After Effects expressions and shape layers so your .aep files open on any client machine without plugins.
+Includes Multi-Rule Word/Character Text Animator, Auto-Sizing Text Boxes, Any-Font Centerline Handwriting (Zhang-Suen skeletonization), Null-Driven Proximity Hover Text, and Local Whisper.cpp AI Auto-Captions with zero monthly subscription fees.
+Available now on Gumroad: Standard Edition ($29), Pro Offline AI Edition ($49), or Complete Dual-Host AE + Premiere Studio Bundle ($69, Launch Cohort: $39 Pro / $59 Bundle).

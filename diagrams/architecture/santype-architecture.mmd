@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph L1["Source Repository (GitHub Private Repo / SANTYPE-RC2)"]
+        subgraph CEF["CEP Panel Frontend (Chromium CEF + Node.js Mixed Context)"]
+            HTML["index.html + css/style.css + CSXS/manifest.xml (SANTYPE)"]
+            UI["js/ui.js (TAKit) + js/edition.js"]
+            APP["js/app.js (TOOL_REGISTRY, State, STT Word Drag&Drop)"]
+            PV["js/preview.js (TAPreview 60FPS Sandbox)"]
+            MT["js/motionToolsUI.js + js/studioBuilders.js"]
+            ENG["js/handwritingEngine.js + js/hoverTextEngine.js + js/textMorphEngine.js\njs/typingEngine.js + js/chatBubbleEngine.js + js/extrusionEngine.js"]
+            STT["js/speechToText.js (Whisper.cpp + FFmpeg 16kHz WAV)"]
+            LIC["js/licenseGuard.js (ECDSA .lic + Cloudflare Worker)"]
+            BR["js/bridge.js (EvalScript RPC + SHA-256 Runtime Integrity)"]
+        end
+
+        subgraph CORE["Dual-Engine Mathematical Core"]
+            AC["host/animcore.js (TACore)\nSingle Source of Truth"]
+        end
+
+        subgraph HOST["Adobe Host Runtime (ExtendScript ES3 VM)"]
+            JSON2["host/json2.js (ES3 JSON)"]
+            JSX["host/host.jsx\n(TA.api.* + SANT_* + Atomic Undo Groups)"]
+        end
+    end
+
+    HTML --> UI --> APP
+    APP --> MT --> PV
+    APP --> ENG --> PV
+    APP --> STT
+    APP --> LIC --> BR
+    AC --> PV
+    AC -->|"node scripts/sync-core.js (0% Drift)"| JSX
+    APP --> BR -->|"CSInterface.evalScript"| JSX
+
+    L1 -->|"node scripts/sync_installed_extension.js"| L2["Live Installed CEP Extension\n(%APPDATA%\\Adobe\\CEP\\extensions\\TextAnimator)"]
+    L1 -->|"node scripts/harden-release.cjs"| L3["Hardened Gumroad Releases (dist/)\nAEFT + PPRO Separated (High-Sec Obfuscation + SHA-256)"]

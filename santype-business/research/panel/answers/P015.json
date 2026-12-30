@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I love the promise of 100% native After Effects expressions and shape layers with zero plugin dependencies, because broken expressions on client machines are my biggest headache. However, I don't drop $39–$49 on a new tool until I can open a free sample .aep or test a trial to verify that the generated expressions are clean, universalized for different AE languages, and don't bog down composition evaluation.",
+  "objection": "I want to see a live demo or test a sample .aep file in After Effects before paying $39–$49+.",
+  "would_change_my_mind": "Offer a free downloadable sample .aep containing the generated kinetic text, dynamic box, and handwriting layers so I can inspect the expression code and comp performance firsthand.",
+  "price_too_cheap": 19,
+  "price_cheap": 29,
+  "price_expensive": 49,
+  "price_too_expensive": 69
+}

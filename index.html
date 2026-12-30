@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Panel tidak boleh membuat permintaan jaringan apa pun -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+  <title>SANTYPE EDITION — Typography Toolkit</title>
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+
+    <!-- SIDEBAR (Left Navigation) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="santype-brand" id="brandHomeBtn" title="Back to Home">
+          <div class="santype-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="30" height="30" rx="4" fill="var(--input, #141619)" stroke="var(--border, #30343a)" stroke-width="1.5"/>
+              <path d="M23.5 6.5H11.2C8.6 6.5 6.5 8.5 6.5 11.1C6.5 13.5 8.2 15.3 10.7 15.8L19.8 17.6C20.5 17.7 21 18.3 21 19C21 19.8 20.4 20.4 19.5 20.4H8.5V25.5H20.8C23.4 25.5 25.5 23.5 25.5 20.9C25.5 18.5 23.8 16.7 21.3 16.2L12.2 14.4C11.5 14.3 11 13.7 11 13C11 12.2 11.6 11.6 12.5 11.6H23.5V6.5Z" fill="var(--text, #f0f1f3)"/>
+              <circle cx="21" cy="9" r="2.2" fill="var(--accent, #3b82f6)"/>
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <span class="brand-title">SANTYPE</span>
+            <span class="santype-pill">EDITION</span>
+          </div>
+        </div>
+        <button class="sidebar-collapse-btn" id="btnToggleSidebar" type="button" title="Collapse / Expand Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Typography Tools Navigation">
+        <!-- Rendered dynamically by Registry -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="nav-btn-settings" data-tool="settings" type="button" title="Settings">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- WORKSPACE (Main Workspace Area) -->
+    <div class="workspace" id="workspace">
+
+      <!-- Compact Unified Workspace Header -->
+      <header class="workspace-header" id="workspaceHeader">
+        <div class="workspace-titles">
+          <h2 class="workspace-title" id="pageTitle">Home</h2>
+          <span class="workspace-desc" id="pageDesc">Your typography workflow, in one place.</span>
+        </div>
+        <div class="workspace-actions">
+          <!-- Zoom Controls (A. UI Scale) -->
+          <div class="zoom-controls-group" id="zoomControlsGroup" title="Panel Display Scale (Zoom)">
+            <button class="btn small icon-only ghost" type="button" id="btnZoomOut" title="Zoom Out UI">−</button>
+            <button class="btn small ghost zoom-val-btn" type="button" id="btnZoomReset" title="Reset UI Scale (100%)">100%</button>
+            <button class="btn small icon-only ghost" type="button" id="btnZoomIn" title="Zoom In UI">+</button>
+          </div>
+
+          <!-- Hybrid Layout Mode Toggle (C. Auto / Split / Stacked) -->
+          <div class="layout-mode-group" id="layoutModeGroup" title="Panel Layout Mode">
+            <button class="btn small icon-only ghost layout-btn active" type="button" id="btnLayoutAuto" data-layout="auto" title="Layout: Auto-Responsive">⊞</button>
+            <button class="btn small icon-only ghost layout-btn" type="button" id="btnLayoutSplit" data-layout="split" title="Layout: Force 2-Column Split">▥</button>
+            <button class="btn small icon-only ghost layout-btn" type="button" id="btnLayoutStacked" data-layout="stacked" title="Layout: Force 1-Column Stacked">☰</button>
+          </div>
+
+          <button class="btn small lang-btn" type="button" id="btnLangToggle" title="Switch Language (EN / ID)">EN</button>
+          <button class="btn small ghost theme-btn" type="button" id="btnThemeToggle" title="Toggle Theme">☾</button>
+          <button class="btn small ghost" type="button" id="btnTemplateMenu" title="Style Templates">Templates</button>
+          <span class="badge" id="hostBadge" data-state="unknown" title="After Effects Host Connection Status">Checking...</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Body -->
+      <main class="workspace-body" id="workspaceBody">
+
+        <!-- Tool View Mount Container (Managed by Registry) -->
+        <div class="tool-view-mount" id="toolViewMount">
+
+          <!-- 1. HOME DASHBOARD VIEW -->
+          <div class="tool-page-container" id="page-home"></div>
+
+          <!-- 2. CREATE TEXT VIEW -->
+          <div class="tool-page-container" id="page-create-text" hidden></div>
+
+          <!-- 3. SPLIT TEXT VIEW -->
+          <div class="tool-page-container" id="page-split-text" hidden></div>
+
+          <!-- 4. TEXT TO SHAPES VIEW -->
+          <div class="tool-page-container" id="page-text-to-shapes" hidden></div>
+
+          <!-- 5. TEXT ON PATH VIEW -->
+          <div class="tool-page-container" id="page-text-on-path" hidden></div>
+
+          <!-- 6. TYPOGRAPHY CLEANER VIEW -->
+          <div class="tool-page-container" id="page-cleaner" hidden></div>
+
+          <!-- 7. TEXT EDITOR VIEW -->
+          <div class="tool-page-container" id="page-text-editor" hidden></div>
+
+          <!-- 8. STYLE TRANSFER VIEW -->
+          <div class="tool-page-container" id="page-style-transfer" hidden></div>
+
+          <!-- 9. PRESET LIBRARY VIEW (TitleKit-Style Full Page) -->
+          <div class="tool-page-container" id="page-preset-lib" hidden></div>
+
+          <!-- 10. STYLIZE STUDIO VIEW (Unified Stroke, Outline & Border with Stack Order) -->
+          <div class="tool-page-container" id="page-stylize" hidden></div>
+
+          <!-- 11. NEWLY COMPLETED STANDARD & OFFLINE AI TOOL VIEWS -->
+          <div class="tool-page-container" id="page-batch-replacer" hidden></div>
+          <div class="tool-page-container" id="page-seq-builder" hidden></div>
+          <div class="tool-page-container" id="page-word-styler" hidden></div>
+          <div class="tool-page-container" id="page-auto-fit" hidden></div>
+          <div class="tool-page-container" id="page-adv-anim" hidden></div>
+          <div class="tool-page-container" id="page-handwriting-anim" hidden></div>
+          <div class="tool-page-container" id="page-hover-text" hidden></div>
+          <div class="tool-page-container" id="page-text-morph" hidden></div>
+          <div class="tool-page-container" id="page-caption-anim" hidden></div>
+          <div class="tool-page-container" id="page-speech-to-text" hidden></div>
+
+          <!-- 12. ADVANCED ANIMATION STUDIOS -->
+          <div class="tool-page-container" id="page-text-typing" hidden></div>
+          <div class="tool-page-container" id="page-chat-animator" hidden></div>
+          <div class="tool-page-container" id="page-extrusion-fx" hidden></div>
+          <div class="tool-page-container" id="page-motion-fx" hidden></div>
+
+          <!-- 13. SETTINGS VIEW -->
+          <div class="tool-page-container" id="page-settings" hidden></div>
+
+          <!-- 11. ANIMATION & INTEGRATED EXISTING WORKSPACE (INTRO, OUTRO, BOX, SUBTITLE) -->
+          <div class="tool-page-container" id="page-anim-workspace" hidden>
+
+            <!-- Secondary Tab Switcher (Hidden in sidebar layout) -->
+            <div class="tabs" role="tablist" id="animTabs" aria-label="Animation & Text Sections" style="display: none !important;">
+              <button class="tab" role="tab" type="button" id="tab-intro"    data-tab="intro"    aria-controls="panel-intro"    aria-selected="true"  tabindex="0">INTRO</button>
+              <button class="tab" role="tab" type="button" id="tab-outro"    data-tab="outro"    aria-controls="panel-outro"    aria-selected="false" tabindex="-1">OUTRO</button>
+              <button class="tab" role="tab" type="button" id="tab-box"      data-tab="box"      aria-controls="panel-box"      aria-selected="false" tabindex="-1">BOX</button>
+              <button class="tab" role="tab" type="button" id="tab-subtitle" data-tab="subtitle" aria-controls="panel-subtitle" aria-selected="false" tabindex="-1">SUBTITLE</button>
+            </div>
+
+            <div class="content tool-split-layout" id="mainContent" style="padding: 14px 16px;">
+
+              <!-- Text Source & Active Layer Row (Hidden to keep Preview Live at top) -->
+              <div class="layerbar-inline" id="layerBarCard" title="Preview text and target After Effects layer" style="display: none !important;">
+                <textarea class="textinput" id="sampleTextInput" rows="2" placeholder="Preview / layer text..." aria-label="Preview and target text" style="resize:vertical;min-height:38px;height:42px;font-family:inherit;padding:4px 8px;line-height:1.25">SANTYPE
+ANIMATOR TEXT</textarea>
+                <button class="btn small primary" type="button" id="btnFetchLayer" title="Fetch text and properties from selected After Effects text layer">Get Layer</button>
+                <span class="layerbar-meta" id="layerMetaInfo" style="display:none">Active layer: default</span>
+              </div>
+
+              <!-- Style Template Drawer -->
+              <section class="card compact" id="templateDrawer" hidden>
+                <div class="card-head">
+                  <h3 class="card-title">Style Templates</h3>
+                  <button class="btn small ghost" type="button" id="btnCloseTemplate">Close</button>
+                </div>
+                <p class="hint-text">Complete preset bundle for Intro + Outro + Outline + Box.</p>
+                <div class="frow" style="gap:4px;margin-bottom:4px;">
+                  <select class="select" id="tplSelect" aria-label="Select style template"></select>
+                  <button class="btn small primary" type="button" id="btnTplLoad">Load</button>
+                  <button class="btn small" type="button" id="btnTplApply" title="Apply entire package directly to selected layer">Apply</button>
+                </div>
+                <div class="btn-row" style="gap:3px;">
+                  <button class="btn small" type="button" id="btnTplSave">Save New</button>
+                  <button class="btn small" type="button" id="btnTplRename">Rename</button>
+                  <button class="btn small danger" type="button" id="btnTplDelete">Delete</button>
+                  <button class="btn small ghost" type="button" id="btnTplIO">JSON</button>
+                </div>
+              </section>
+
+              <!-- LIVE PREVIEW & GRAPHS (Intro & Outro) -->
+              <section class="card compact tool-preview-sticky" id="previewCard">
+                <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <h3 class="card-title" style="margin:0;">Live Preview</h3>
+                    <button class="btn small ghost" type="button" id="btnSyncCompLayer" title="Sync text and properties from active After Effects layer" style="padding:2px 7px;font-size:11px;display:inline-flex;align-items:center;gap:4px;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                      <span>Sync</span>
+                    </button>
+                    <button class="btn small ghost" type="button" id="btnQuickStylize" title="Open Stylize: Outline, Stroke & Border Studio" style="padding:2px 7px;font-size:11px;display:inline-flex;align-items:center;gap:4px;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 0 0 20v-20z"></path></svg>
+                      <span>Stylize</span>
+                    </button>
+                  </div>
+                  <div class="btn-group" id="pvBgGroup" role="radiogroup" aria-label="Preview background" style="display:inline-flex;flex-wrap:nowrap;align-items:center;gap:2px;">
+                    <button class="btn small ghost on" type="button" data-bg="dark" title="Dark background">Dark</button>
+                    <button class="btn small ghost" type="button" data-bg="light" title="Light background">Light</button>
+                    <button class="btn small ghost" type="button" data-bg="grid" title="Transparent checkerboard">Grid</button>
+                    <button class="btn small icon-only ghost btn-collapse-preview" id="btnCollapseMainPv" type="button" title="Collapse / Expand Preview Canvas"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="pv-stage" id="pvStage" data-bg="dark"></div>
+
+                <div class="pv-controls">
+                  <button class="btn small primary" type="button" id="btnPvPlay" title="Play / Pause panel preview">Play</button>
+                  <button class="btn small" type="button" id="btnPvLoop" aria-pressed="true" title="Loop playback">Loop</button>
+                  <input type="range" class="range pv-scrub" id="pvScrub" min="0" max="3" step="0.01" value="0" aria-label="Preview time">
+                  <span class="pv-time" id="pvTimeLabel">0.00 / 3.00s</span>
+                  <label class="check-inline" style="font-size:10.5px;white-space:nowrap;margin:0" title="Combine Intro + Outro in preview"><input type="checkbox" id="chkPvBoth" checked> Both</label>
+                </div>
+
+                <details class="pv-graphs-drawer" id="pvGraphsDrawer" open>
+                  <summary><span class="ui-svg-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Curves &amp; Timeline Details</span></summary>
+                  <div class="pv-graphs">
+                    <div class="pv-graph-box">
+                      <div class="pv-graph-title">Easing / Bounce Curve (Active Rule)</div>
+                      <canvas class="pv-canvas" id="cvCurve"></canvas>
+                    </div>
+                    <div class="pv-graph-box">
+                      <div class="pv-graph-title">Group Sequence Timeline (Real-Time)</div>
+                      <canvas class="pv-canvas" id="cvTimeline"></canvas>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="pv-comp-bar">
+                  <div class="pv-comp-opts">
+                    <label class="check-inline" title="Apply active rule to layer before running RAM Preview"><input type="checkbox" id="chkCompApply" checked> Apply</label>
+                    <label class="check-inline" title="Match composition Work Area to selected layer In/Out"><input type="checkbox" id="chkCompWorkArea" checked> Work Area</label>
+                  </div>
+                  <div class="btn-group">
+                    <button class="btn small" type="button" id="btnRestoreWA" hidden title="Restore previous Work Area">Restore WA</button>
+                    <button class="btn small primary" type="button" id="btnPreviewComp" title="Run RAM Preview in active composition">Preview in Comp</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB INTRO -->
+              <section class="tabpanel" role="tabpanel" id="panel-intro" aria-labelledby="tab-intro" data-tab="intro">
+                <div id="introMount"></div>
+              </section>
+
+              <!-- TAB OUTRO -->
+              <section class="tabpanel" role="tabpanel" id="panel-outro" aria-labelledby="tab-outro" data-tab="outro" hidden>
+                <div id="outroMount"></div>
+              </section>
+
+              <!-- TAB BOX -->
+              <section class="tabpanel" role="tabpanel" id="panel-box" aria-labelledby="tab-box" data-tab="box" hidden>
+                <div id="boxMount"></div>
+              </section>
+
+              <!-- TAB SUBTITLE -->
+              <section class="tabpanel" role="tabpanel" id="panel-subtitle" aria-labelledby="tab-subtitle" data-tab="subtitle" hidden>
+                <div id="subtitleMount" class="tool-split-layout"></div>
+              </section>
+
+            </div>
+
+            <!-- ACTION FOOTER FOR ANIMATION/BOX/SUBTITLE -->
+            <footer class="actionbar" id="actionBar">
+              <div class="actionbar-main">
+                <button class="btn primary" type="button" id="btnMainApply">Apply Intro</button>
+                <button class="btn" type="button" id="btnApplyBoth" title="Apply Intro + Outro rules together to selected layers">Intro + Outro</button>
+                <button class="btn danger" type="button" id="btnMainRemove" title="Remove active tab animator from selected layers">Remove</button>
+                <button class="btn ghost" type="button" id="btnResetDefaultRule" title="Reset active rules and sliders to default values">Reset Default</button>
+              </div>
+              <div class="actionbar-sub">
+                <label class="stagger-inline" title="Automatic start time stagger between layers when multiple layers are selected">
+                  <span id="lblLayerStagger">Layer stagger (s):</span>
+                  <input type="text" class="num small-num" id="inpLayerStagger" value="0" inputmode="decimal" aria-label="Layer stagger in seconds">
+                </label>
+                <button class="btn small ghost" type="button" id="btnPingQuick" title="Check active composition connection">Ping</button>
+              </div>
+            </footer>
+
+          </div>
+
+          <!-- Import/Export JSON Modal -->
+          <section class="card modal-card" id="ioModal" hidden style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:99;max-width:440px;width:90%">
+            <div class="card-head">
+              <h3 class="card-title" id="ioModalTitle">Import / Export JSON</h3>
+              <button class="btn small ghost" type="button" id="btnIoClose">Close</button>
+            </div>
+            <p class="hint-text" id="ioModalHint">Copy the JSON below to share, or paste JSON and click Import.</p>
+            <textarea class="textarea mono" id="ioTextarea" rows="4" spellcheck="false" aria-label="JSON Data"></textarea>
+            <div class="btn-row">
+              <button class="btn small" type="button" id="btnIoCopy">Copy JSON</button>
+              <button class="btn small primary" type="button" id="btnIoImport">Import JSON</button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- CONTEXTUAL STATUS BAR (Section 3.1) -->
+      <footer class="context-status-bar" id="contextStatusBar">
+        <div class="status-left">
+          <span class="status-indicator-dot" id="statusDot"></span>
+          <span class="status-item comp-name" id="statusComp">Comp: (none)</span>
+          <span class="status-sep">|</span>
+          <span class="status-item layer-info" id="statusLayer">Layer: (none)</span>
+        </div>
+        <div class="status-right">
+          <span class="status-item op-status" id="statusOp">Ready</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- SANTYPE AKTIVATOR MODAL (LICENSE GATEWAY) -->
+  <div id="santypeLicenseModal" class="license-modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="lblLicenseTitle">
+    <div class="license-modal-card" id="licModalCard">
+
+      <!-- Header with Logo & Close Button (hidden when unlicensed) -->
+      <div class="license-modal-top">
+        <button type="button" class="btn small icon-only ghost license-close-btn" id="btnLicenseClose" title="Close" aria-label="Close" style="display: none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="license-brand-header">
+          <div class="license-logo-badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7"></polyline>
+              <line x1="9" y1="20" x2="15" y2="20"></line>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+            </svg>
+          </div>
+          <h2 class="license-title" id="lblLicenseTitle">SANTYPE AKTIVATOR</h2>
+          <p class="license-subtitle">License Verification &amp; Device Activation Gateway</p>
+        </div>
+      </div>
+
+      <!-- Live Status Banner -->
+      <div id="licStatusBox" class="license-status-box" style="display: none;">
+        <span id="licStatusDot" class="license-status-dot"></span>
+        <span id="licStatusMsg">Status: Unlicensed</span>
+      </div>
+
+      <!-- Machine Request Code Card -->
+      <div class="license-section-card">
+        <div class="license-section-header">
+          <span class="license-section-label">Machine Request Code</span>
+          <span class="license-badge-hwid">Hardware ID</span>
+        </div>
+        <div class="license-input-row">
+          <input type="text" id="licMachineCode" class="license-code-input mono" readonly value="" title="Your unique machine Request Code" spellcheck="false" />
+          <button type="button" id="btnCopyRequestCode" class="btn small license-action-btn" title="Copy Request Code to clipboard">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="lblCopyRequestCode">Copy</span>
+          </button>
+        </div>
+        <p class="license-hint-text">
+          Provide this Request Code on the Web Activator to claim your offline license file (*.lic).
+        </p>
+      </div>
+
+      <!-- Method 1: Input Code Key -->
+      <div class="license-section-card">
+        <div class="license-section-header">
+          <label for="inpLicenseKeyModal" class="license-section-label">Activation Code Key</label>
+          <button type="button" id="btnFillFounderKey" class="btn small ghost" style="padding: 0 4px; height: 16px; font-size: 9px; color: #60a5fa; text-decoration: underline;" title="Auto-fill Founder Master Key for testing">Developer Key</button>
+        </div>
+        <div class="license-input-row">
+          <input type="text" id="inpLicenseKeyModal" class="license-text-input mono" placeholder="SAN-XXXX-... or UNLK-XXXX-..." spellcheck="false" autocomplete="off" />
+          <button type="button" id="btnActivateKeyModal" class="btn small primary license-action-btn">
+            <span>Activate Key</span>
+          </button>
+        </div>
+        <p class="license-hint-text">Enter purchase license key or offline Unlock Code (UNLK-...) from Web Activator.</p>
+      </div>
+
+      <!-- Method 2: Input File .lic -->
+      <div class="license-section-card">
+        <div class="license-section-header">
+          <span class="license-section-label">Offline License File (.lic)</span>
+          <span class="license-badge-offline">100% Offline</span>
+        </div>
+        <input type="file" id="inpLicFile" accept=".lic,.json,.santype-lic" style="display: none;" />
+        <div class="license-drop-target" id="licDropTarget">
+          <button type="button" id="btnChooseLicFile" class="btn small secondary license-file-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>Select .lic File (or Drag &amp; Drop here)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- External Links: Web Activator & Instagram Support -->
+      <div class="license-footer-links">
+        <button type="button" id="btnOpenWebActivator" class="btn small ghost license-link-btn" title="Open Web Activator Portal">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>Web Activator</span>
+        </button>
+        <button type="button" id="btnOpenInstagramSupport" class="btn small ghost license-link-btn" title="Open Instagram Support">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <span>Instagram Support</span>
+        </button>
+      </div>
+
+      <!-- Active License Details Card (Shown when licensed) -->
+      <div id="licActiveDetailsCard" class="license-active-card" style="display: none;">
+        <div class="license-active-row">
+          <span class="license-active-key">License Status:</span>
+          <span class="license-active-val badge" data-state="ok">ACTIVE</span>
+        </div>
+        <div class="license-active-row">
+          <span class="license-active-key">Tier:</span>
+          <span class="license-active-val" id="licActiveTier">STUDIO</span>
+        </div>
+        <div class="license-active-row">
+          <span class="license-active-key">Registered User:</span>
+          <span class="license-active-val" id="licActiveBuyer">User</span>
+        </div>
+        <div class="license-active-row" style="margin-top: 6px;">
+          <button type="button" id="btnDeactivateLicense" class="btn small danger ghost" style="width: 100%; justify-content: center;">
+            Deactivate Machine
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <script src="js/CSInterface.js?v=6"></script>
+  <script src="host/animcore.js?v=6"></script>
+  <script src="js/bridge.js?v=6"></script>
+  <script src="js/edition.js?v=6"></script>
+  <script src="js/speechToText.js?v=6"></script>
+  <script src="js/handwritingEngine.js?v=6"></script>
+  <script src="js/hoverProps.js?v=6"></script>
+  <script src="js/hoverTextEngine.js?v=6"></script>
+  <script src="js/textMorphEngine.js?v=6"></script>
+  <script src="js/timelineCore.js?v=1"></script>
+  <script src="js/typingEngine.js?v=6"></script>
+  <script src="js/chatBubbleEngine.js?v=6"></script>
+  <script src="js/extrusionEngine.js?v=6"></script>
+  <script src="js/licenseGuard.js?v=6"></script>
+  <script src="js/ui.js?v=6"></script>
+  <script src="js/preview.js?v=6"></script>
+  <script src="js/studioBuilders.js?v=1"></script>
+  <script src="js/motionToolsUI.js?v=1"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>

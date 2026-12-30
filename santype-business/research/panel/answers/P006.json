@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "quality",
+  "reason": "While I already use TextEvo 2 and Mister Horse for basic text delays, neither gives me Any-Font Centerline Handwriting via Zhang-Suen skeletonization or Null-Driven Proximity Hover Text in 100% native AE layers. As an anti-subscription freelancer delivering packaged .aep files on 48-hour turnarounds, getting all five modules with zero monthly fees for $29–$39 is a huge upgrade.",
+  "objection": "My main concern is making sure the multi-rule text animator is genuinely faster to dial in than my existing TextEvo 2 muscle memory when I'm under a tight client deadline.",
+  "would_change_my_mind": "If the centerline handwriting shape layers create hundreds of messy masks that bog down viewport playback compared to manual stroke reveals, I'd stick to my old workflow.",
+  "price_too_cheap": 19,
+  "price_cheap": 29,
+  "price_expensive": 49,
+  "price_too_expensive": 69
+}

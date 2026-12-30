@@ -1,0 +1,59 @@
+{
+  "business": "SANTYPE EDITION (Gumroad & Affiliate Digital Software Model)",
+  "unit": "license",
+  "data_status": "ESTIMATE (Fee percentages VERIFIED via Gumroad official schedule; volumes are modeled projections)",
+  "price": 49.00,
+  "variable": [
+    {"label": "Gumroad Direct Platform Fee (10% + $0.50) [VERIFIED]", "cost": 5.40},
+    {"label": "Payment Processor Fee (2.9% + $0.30 Stripe/PayPal) [VERIFIED]", "cost": 1.72},
+    {"label": "Blended Affiliate & Gumroad Discover Fee Adjustment (35% Aff @ 30% net + 15% Discover) [ESTIMATE]", "cost": 5.56},
+    {"label": "Refund Allowance Reserve (3.0% of Gross) [ESTIMATE]", "cost": 1.47}
+  ],
+  "fixed_monthly": [
+    {"label": "Domain, Link-in-Bio & Email Automation Tooling [ESTIMATE]", "cost": 29.00},
+    {"label": "Cloud Backup & Asset Storage [ESTIMATE]", "cost": 10.00}
+  ],
+  "startup": [
+    {"label": "Initial Launch Creative & Demo Reel Production Spend [ESTIMATE]", "cost": 150.00},
+    {"label": "Affiliate Seeding & Contest Prize Pool [ESTIMATE]", "cost": 200.00}
+  ],
+  "days_per_month": 30,
+  "capacity_per_day": 500,
+  "plan_per_day": 3.0,
+  "ramp_per_day": [0.8, 1.2, 1.6, 2.0, 2.4, 2.8, 3.0, 3.3, 3.6, 4.0, 4.3, 4.6],
+  "digital_channels": {
+    "gumroad_direct_pct": 0.10,
+    "gumroad_direct_fixed": 0.50,
+    "processor_pct": 0.029,
+    "processor_fixed": 0.30,
+    "gumroad_discover_pct": 0.30,
+    "affiliate_commission_pct": 0.30,
+    "affiliate_basis": "net",
+    "refund_rate_pct": 0.03,
+    "channel_mix": {
+      "direct": 0.50,
+      "affiliate": 0.35,
+      "discover": 0.15
+    }
+  },
+  "tiers": [
+    {
+      "name": "Tier 1: SANTYPE Standard Edition (AE)",
+      "price": 29.00,
+      "share": 0.25,
+      "notes": "510KB lightweight installer (Animator + Box + Handwriting + Hover)"
+    },
+    {
+      "name": "Tier 2: SANTYPE Pro + Offline AI Studio (AE)",
+      "price": 49.00,
+      "share": 0.50,
+      "notes": "Hero tier: Full AE suite + bundled local Whisper.cpp AI captions (298MB)"
+    },
+    {
+      "name": "Tier 3: SANTYPE Complete Dual-Host Studio Bundle (AE + PPRO)",
+      "price": 69.00,
+      "share": 0.25,
+      "notes": "All 4 official ZIPs (AE + Premiere Pro, Standard + Offline AI) + 2-Seat Commercial License"
+    }
+  ]
+}

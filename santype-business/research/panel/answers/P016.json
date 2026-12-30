@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "I build 10 to 25 text animations and lower-thirds every single week, and the pitch directly answers my #1 requirement: it outputs 100% native After Effects expressions and shape layers so my clients never need the plugin installed to open my .aep files. At $39 for the Pro Launch edition (or $29 Standard), it will pay for itself on my very first client project.",
+  "objection": "Even with native expressions, complex multi-rule text animators and auto-sizing boxes can sometimes break if a client opens the .aep in a non-English install of After Effects unless property names are universalized.",
+  "would_change_my_mind": "If the generated expressions used hardcoded English effect/property names instead of matchNames and threw expression errors for international agency clients.",
+  "price_too_cheap": 25,
+  "price_cheap": 39,
+  "price_expensive": 59,
+  "price_too_expensive": 89
+}

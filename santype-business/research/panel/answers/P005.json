@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "I deliver packaged .aep files on brutal 48-hour agency turnarounds and gladly buy any one-time tool under $60 that saves me 2+ hours on an active project. The $39 Launch Cohort Pro price (and $29 Standard tier) comes in under my $49+ hesitation point, and 100% native AE expressions plus 60fps in-panel previews will save me hours of manual keyframing this week.",
+  "objection": "Even at the $39 launch price, I strongly prefer testing a sample .aep on Gumroad first to confirm the native expressions don't slow down heavy multi-comp client projects.",
+  "would_change_my_mind": "If the generated expressions aren't universalized for international clients or require third-party scripts when a client opens my packaged .aep, I'd immediately request a refund.",
+  "price_too_cheap": 25,
+  "price_cheap": 39,
+  "price_expensive": 59,
+  "price_too_expensive": 79
+}

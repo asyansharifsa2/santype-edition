@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "As a native-workflow purist editing in both AE and Premiere on a $45,000 freelance income, I respect that the output uses pure native expressions and shape layers. Still, Premiere Pro already gives me built-in transcription, and the pitch gives zero proof that the offline Whisper.cpp generator runs fast enough on my laptop without a cloud GPU to justify upgrading.",
+  "objection": "I don't know if the local Whisper.cpp engine is any faster or more accurate on my non-GPU laptop than Premiere Pro's built-in Speech-to-Text, and $39-$59 is steep when I'm careful with every dollar.",
+  "would_change_my_mind": "A side-by-side comparison showing SANTYPE's local Whisper.cpp styling and word-level timing beating Premiere's built-in captions on a normal laptop CPU, or a $19 lite tier.",
+  "price_too_cheap": 12,
+  "price_cheap": 24,
+  "price_expensive": 39,
+  "price_too_expensive": 55
+}

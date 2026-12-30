@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "The pitch immediately resolves my main worry by guaranteeing 100% native After Effects expressions and shape layers so clients can open my .aep files with zero plugins installed. Since the $29 Standard Edition (and $39 Launch Pro) are well below my $60 threshold and will easily save me 2+ hours building kinetic titles and auto-sizing boxes on client projects, I'm buying.",
+  "objection": "At my $45k income level, the $69 full bundle feels a bit steep, so I'm opting for the $29 Standard or $39 Launch Pro tier instead.",
+  "would_change_my_mind": "If client machines still threw missing-effect warnings or if the auto-sizing text box expressions broke when clients edited text padding and line breaks.",
+  "price_too_cheap": 15,
+  "price_cheap": 29,
+  "price_expensive": 49,
+  "price_too_expensive": 69
+}

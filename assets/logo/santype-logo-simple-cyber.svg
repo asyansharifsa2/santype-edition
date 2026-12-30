@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <!-- Background -->
+    <radialGradient id="cyberBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#111520"/>
+      <stop offset="45%" stop-color="#090b10"/>
+      <stop offset="100%" stop-color="#040507"/>
+    </radialGradient>
+
+    <!-- Subtle Blue Core Bloom -->
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- S Gradient -->
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="80%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    <!-- Electric Blue Accent Gradient -->
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="36" flood-color="#000000" flood-opacity="0.9"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="16" flood-color="#3b82f6" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="1080" height="1080" fill="url(#cyberBg)"/>
+
+  <!-- 2. Ambient Bloom -->
+  <circle cx="540" cy="540" r="480" fill="url(#blueGlow)"/>
+
+  <!-- 3. Minimalist S with Kinetic Blue Seam (NO DOT) -->
+  <g transform="translate(540, 540) scale(27) translate(-16, -16)" filter="url(#softGlow)">
+    
+    <!-- Base S Body -->
+    <path d="M23.5 6.5H11.2C8.6 6.5 6.5 8.5 6.5 11.1C6.5 13.5 8.2 15.3 10.7 15.8L19.8 17.6C20.5 17.7 21 18.3 21 19C21 19.8 20.4 20.4 19.5 20.4H8.5V25.5H20.8C23.4 25.5 25.5 23.5 25.5 20.9C25.5 18.5 23.8 16.7 21.3 16.2L12.2 14.4C11.5 14.3 11 13.7 11 13C11 12.2 11.6 11.6 12.5 11.6H23.5V6.5Z" 
+          fill="url(#bodyGrad)"/>
+
+    <!-- Kinetic Transition Edge (Electric Blue Accents along the center diagonal motion curve) -->
+    <path d="M10.7 15.8 L19.8 17.6" stroke="url(#neonBlue)" stroke-width="0.9" stroke-linecap="round"/>
+    <path d="M21.3 16.2 L12.2 14.4" stroke="url(#neonBlue)" stroke-width="0.9" stroke-linecap="round"/>
+  </g>
+
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="kBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#141822"/>
+      <stop offset="55%" stop-color="#0a0c10"/>
+      <stop offset="100%" stop-color="#040507"/>
+    </radialGradient>
+
+    <!-- Neon Energy Glow -->
+    <radialGradient id="energySphere" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Monogram Gradients -->
+    <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#e2e8f0"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+
+    <filter id="ultraGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24" result="b1"/>
+      <feGaussianBlur stdDeviation="64" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="monogramShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="40" flood-color="#000000" flood-opacity="0.9"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#3b82f6" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="1080" height="1080" fill="url(#kBg)"/>
+
+  <!-- 2. High-energy Background Orb -->
+  <circle cx="540" cy="540" r="460" fill="url(#energySphere)"/>
+
+  <!-- 3. Minimal Circular Guide / Tech Reticle (Instagram circle safe perimeter: r=490) -->
+  <circle cx="540" cy="540" r="480" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.2" stroke-dasharray="8 12"/>
+  <circle cx="540" cy="540" r="510" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.05"/>
+
+  <!-- 4. Dynamic Speed Arc Behind S -->
+  <path d="M 280 680 A 340 340 0 0 1 800 400" fill="none" stroke="url(#neonGradient)" stroke-width="5" stroke-linecap="round" opacity="0.4" filter="url(#ultraGlow)"/>
+
+  <!-- 5. Bold Iconic Monogram S (Maximized for mobile avatar clarity) -->
+  <!-- Centered at (540, 540), scaled ~24x -->
+  <g transform="translate(540, 540) scale(23.5) translate(-16, -16)" filter="url(#monogramShadow)">
+    
+    <!-- Base S Silhouette -->
+    <path d="M23.5 6.5H11.2C8.6 6.5 6.5 8.5 6.5 11.1C6.5 13.5 8.2 15.3 10.7 15.8L19.8 17.6C20.5 17.7 21 18.3 21 19C21 19.8 20.4 20.4 19.5 20.4H8.5V25.5H20.8C23.4 25.5 25.5 23.5 25.5 20.9C25.5 18.5 23.8 16.7 21.3 16.2L12.2 14.4C11.5 14.3 11 13.7 11 13C11 12.2 11.6 11.6 12.5 11.6H23.5V6.5Z" 
+          fill="url(#chromeGrad)"/>
+
+    <!-- Kinetic Edge Accent Line -->
+    <path d="M10.7 15.8L19.8 17.6C20.5 17.7 21 18.3 21 19C21 19.8 20.4 20.4 19.5 20.4H8.5" 
+          fill="none" stroke="#3b82f6" stroke-width="0.8" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- Iconic Accent Orb -->
+    <circle cx="21" cy="9" r="3.2" fill="#3b82f6" opacity="0.5"/>
+    <circle cx="21" cy="9" r="2.2" fill="url(#neonGradient)"/>
+    <circle cx="20.5" cy="8.5" r="0.8" fill="#ffffff" opacity="0.95"/>
+  </g>
+
+  <!-- 6. Outer Neon Flare at Dot Position (cx = 540 + (21-16)*23.5 = 657.5, cy = 540 + (9-16)*23.5 = 375.5) -->
+  <g transform="translate(657.5, 375.5)">
+    <circle cx="0" cy="0" r="70" fill="#3b82f6" opacity="0.3" filter="url(#ultraGlow)"/>
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <line x1="0" y1="-30" x2="0" y2="30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

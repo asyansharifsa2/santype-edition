@@ -1,0 +1,25 @@
+name = "santype-license-admin"
+main = "worker.js"
+account_id = "4c62be5156309f955bd8c2b7163023dc"
+compatibility_date = "2024-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database Binding for Production & Local Wrangler Dev
+[[d1_databases]]
+binding = "sanlab_licenses_db"
+database_name = "sanlab_licenses_db"
+database_id = "ec1b9222-9d40-4676-bb97-981ff49b2aaf"
+
+[vars]
+ADMIN_SECRET = "SanlabAdmin#2026!Santype"
+HMAC_SECRET = "SanlabSecretSalt#Santype2026!OfflineUnlock"
+ADMIN_PATH = "/sanlab-hq-ctrl-9x7k"
+GUMROAD_PRODUCT_PERMALINK = "santype"
+GUMROAD_SELLER_ID = "U3r60MJ4_CsqlQ_ycNvVXQ=="
+GUMROAD_SIGN_KEY = "48f12597a02b5c8aeeb47092924ac151bce05312d8eadf55d642c0f3b448e4d4"
+APP_ENV = "production"
+ISSUER = "sanlab-licensing-engine"
+
+# Cloudflare Workers Observability
+[observability]
+enabled = true

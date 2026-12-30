@@ -1,0 +1,34 @@
+{
+  "business": "SANTYPE EDITION (Adobe After Effects & Premiere Pro Typography & Offline AI Suite)",
+  "target": "Motion designers, After Effects animators, and freelance video editors producing kinetic typography, client commercials, and social media reels",
+  "where": "Global digital market (Gumroad, Instagram, YouTube, AE communities)",
+  "age": [21, 44],
+  "segments": [
+    {"name": "Freelance Motion Designer & AE Animator", "share": 0.40, "income": [35000, 95000]},
+    {"name": "Freelance Video Editor (AE + Premiere Pro)", "share": 0.30, "income": [28000, 75000]},
+    {"name": "Boutique Agency / Motion Studio Artist", "share": 0.15, "income": [65000, 140000]},
+    {"name": "Solo Content Creator & Educator", "share": 0.15, "income": [20000, 80000]}
+  ],
+  "behaviours": [
+    {"name": "Deadline time-saver", "share": 0.25, "how": "Buys any one-time tool under $60 that saves 2+ hours on an active client project."},
+    {"name": "Anti-subscription buyer", "share": 0.22, "how": "Actively avoids monthly SaaS fees; strongly prefers perpetual licenses and offline tools."},
+    {"name": "Visual reel impulse buyer", "share": 0.18, "how": "Discovers plugins via Instagram Reels or YouTube tutorials and buys immediately if the demo looks magical."},
+    {"name": "Native-workflow purist", "share": 0.15, "how": "Cares deeply that .aep files use clean native expressions and won't break on client machines."},
+    {"name": "Free-script scavenger", "share": 0.10, "how": "Uses free NYOP scripts like TextEvo 2 unless a paid tool offers something impossible to do for free."},
+    {"name": "Review & demo inspector", "share": 0.10, "how": "Downloads sample files or watches a full walkthrough before purchasing on Gumroad."}
+  ],
+  "objections": [
+    "I already use TextEvo 2 or Mister Horse for basic text animations",
+    "Will my client need this plugin installed to open my .aep project file?",
+    "Does the Handwriting tool actually work on my custom client script font, or only built-in fonts?",
+    "Unsigned CEP panels are annoying to install on macOS/Windows if PlayerDebugMode isn't set",
+    "Is the Offline AI subtitle generator accurate and fast enough on my laptop without a cloud GPU?",
+    "I want to see a live demo or test a sample .aep before paying $49+"
+  ],
+  "habits": [
+    "you build 10 to 25 text animations and lower-thirds every week in After Effects",
+    "you switch between Premiere Pro for rough cuts and After Effects for hero motion titles",
+    "you save motion design breakdowns on Instagram Reels into a reference folder",
+    "you deliver packaged .aep files to agency or freelance clients on tight 48-hour turnarounds"
+  ]
+}

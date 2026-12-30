@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-11-10T06:15:00.000Z" agent="SANTYPE Workflow Studio" version="24.0.0" type="device">
+  <diagram id="santype-sync-wf" name="Mandatory 3-Location Auto-Sync Workflow">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s1" value="1. Edit Source in Location 1&#10;C:\Users\ADMIN\.gemini\antigravity\scratch\SANTYPE-RC2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#3b82f6;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="380" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. Run node scripts/sync-core.js &amp; audit_es3_reserved.js&#10;(0% TACore Drift + 0 ES3 Violations)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#10b981;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="380" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. Run node scripts/sync_installed_extension.js&#10;-&gt; Location 2: %APPDATA%\Adobe\CEP\extensions\TextAnimator&#10;-&gt; Location 3 Extracted: Documents\Asyan\Text Animator\SANTYPE-EDITION-OFFLINE-AI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#34d399;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="300" width="520" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4. Run node scripts/build-editions.js&#10;-&gt; Rebuilds &amp; SHA-256 Verifies All 4 Official ZIPs in Location 3&#10;C:\Users\ADMIN\Documents\Asyan\Text Animator\" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#451a03;strokeColor=#f59e0b;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="520" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#60a5fa;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#34d399;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#f59e0b;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

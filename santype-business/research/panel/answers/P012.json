@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "quality",
+  "reason": "Seeing that the centerline handwriting engine uses Zhang-Suen skeletonization to work on any font—not just pre-baked single-line fonts—plus null-driven proximity hover text and a 60fps in-panel live preview makes this an instant buy for my motion design workflow.",
+  "objection": "Does the Zhang-Suen centerline skeletonization cleanly handle high-contrast serif or thick-to-thin custom client script fonts without creating jagged stroke artifacts at intersections?",
+  "would_change_my_mind": "If custom display or script fonts produced messy self-intersecting paths that still required manual mask tracing in After Effects.",
+  "price_too_cheap": 19,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 85
+}

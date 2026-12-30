@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Omar",
+  "age": 21,
+  "segment": "Solo Content Creator & Educator",
+  "income": 49000,
+  "behaviour": "Anti-subscription buyer",
+  "behaviour_how": "Actively avoids monthly SaaS fees; strongly prefers perpetual licenses and offline tools.",
+  "objection": "Is the Offline AI subtitle generator accurate and fast enough on my laptop without a cloud GPU?",
+  "habit": "you switch between Premiere Pro for rough cuts and After Effects for hero motion titles"
+ },
+ {
+  "id": "P002",
+  "name": "Raj",
+  "age": 29,
+  "segment": "Boutique Agency / Motion Studio Artist",
+  "income": 86000,
+  "behaviour": "Review & demo inspector",
+  "behaviour_how": "Downloads sample files or watches a full walkthrough before purchasing on Gumroad.",
+  "objection": "Will my client need this plugin installed to open my .aep project file?",
+  "habit": "you deliver packaged .aep files to agency or freelance clients on tight 48-hour turnarounds"
+ },
+ {
+  "id": "P003",
+  "name": "Emil",
+  "age": 38,
+  "segment": "Freelance Video Editor (AE + Premiere Pro)",
+  "income": 45000,
+  "behaviour": "Native-workflow purist",
+  "behaviour_how": "Cares deeply that .aep files use clean native expressions and won't break on client machines.",
+  "objection": "Is the Offline AI subtitle generator accurate and fast enough on my laptop without a cloud GPU?",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P004",
+  "name": "Owen",
+  "age": 25,
+  "segment": "Solo Content Creator & Educator",
+  "income": 61000,
+  "behaviour": "Anti-subscription buyer",
+  "behaviour_how": "Actively avoids monthly SaaS fees; strongly prefers perpetual licenses and offline tools.",
+  "objection": "Is the Offline AI subtitle generator accurate and fast enough on my laptop without a cloud GPU?",
+  "habit": "you build 10 to 25 text animations and lower-thirds every week in After Effects"
+ },
+ {
+  "id": "P005",
+  "name": "Sana",
+  "age": 35,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 89000,
+  "behaviour": "Deadline time-saver",
+  "behaviour_how": "Buys any one-time tool under $60 that saves 2+ hours on an active client project.",
+  "objection": "I want to see a live demo or test a sample .aep before paying $49+",
+  "habit": "you deliver packaged .aep files to agency or freelance clients on tight 48-hour turnarounds"
+ },
+ {
+  "id": "P006",
+  "name": "Maya",
+  "age": 33,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 59000,
+  "behaviour": "Anti-subscription buyer",
+  "behaviour_how": "Actively avoids monthly SaaS fees; strongly prefers perpetual licenses and offline tools.",
+  "objection": "I already use TextEvo 2 or Mister Horse for basic text animations",
+  "habit": "you deliver packaged .aep files to agency or freelance clients on tight 48-hour turnarounds"
+ },
+ {
+  "id": "P007",
+  "name": "Selin",
+  "age": 41,
+  "segment": "Solo Content Creator & Educator",
+  "income": 44000,
+  "behaviour": "Free-script scavenger",
+  "behaviour_how": "Uses free NYOP scripts like TextEvo 2 unless a paid tool offers something impossible to do for free.",
+  "objection": "Will my client need this plugin installed to open my .aep project file?",
+  "habit": "you build 10 to 25 text animations and lower-thirds every week in After Effects"
+ },
+ {
+  "id": "P008",
+  "name": "Ruby",
+  "age": 27,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 61000,
+  "behaviour": "Visual reel impulse buyer",
+  "behaviour_how": "Discovers plugins via Instagram Reels or YouTube tutorials and buys immediately if the demo looks magical.",
+  "objection": "I already use TextEvo 2 or Mister Horse for basic text animations",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P009",
+  "name": "Nora",
+  "age": 40,
+  "segment": "Boutique Agency / Motion Studio Artist",
+  "income": 69000,
+  "behaviour": "Anti-subscription buyer",
+  "behaviour_how": "Actively avoids monthly SaaS fees; strongly prefers perpetual licenses and offline tools.",
+  "objection": "I already use TextEvo 2 or Mister Horse for basic text animations",
+  "habit": "you switch between Premiere Pro for rough cuts and After Effects for hero motion titles"
+ },
+ {
+  "id": "P010",
+  "name": "Fatima",
+  "age": 38,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 41000,
+  "behaviour": "Visual reel impulse buyer",
+  "behaviour_how": "Discovers plugins via Instagram Reels or YouTube tutorials and buys immediately if the demo looks magical.",
+  "objection": "Does the Handwriting tool actually work on my custom client script font, or only built-in fonts?",
+  "habit": "you build 10 to 25 text animations and lower-thirds every week in After Effects"
+ },
+ {
+  "id": "P011",
+  "name": "Tariq",
+  "age": 23,
+  "segment": "Freelance Video Editor (AE + Premiere Pro)",
+  "income": 69000,
+  "behaviour": "Deadline time-saver",
+  "behaviour_how": "Buys any one-time tool under $60 that saves 2+ hours on an active client project.",
+  "objection": "Is the Offline AI subtitle generator accurate and fast enough on my laptop without a cloud GPU?",
+  "habit": "you deliver packaged .aep files to agency or freelance clients on tight 48-hour turnarounds"
+ },
+ {
+  "id": "P012",
+  "name": "Felix",
+  "age": 25,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 73000,
+  "behaviour": "Visual reel impulse buyer",
+  "behaviour_how": "Discovers plugins via Instagram Reels or YouTube tutorials and buys immediately if the demo looks magical.",
+  "objection": "Does the Handwriting tool actually work on my custom client script font, or only built-in fonts?",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P013",
+  "name": "Zoe",
+  "age": 36,
+  "segment": "Boutique Agency / Motion Studio Artist",
+  "income": 74000,
+  "behaviour": "Review & demo inspector",
+  "behaviour_how": "Downloads sample files or watches a full walkthrough before purchasing on Gumroad.",
+  "objection": "Unsigned CEP panels are annoying to install on macOS/Windows if PlayerDebugMode isn't set",
+  "habit": "you deliver packaged .aep files to agency or freelance clients on tight 48-hour turnarounds"
+ },
+ {
+  "id": "P014",
+  "name": "Dev",
+  "age": 36,
+  "segment": "Freelance Video Editor (AE + Premiere Pro)",
+  "income": 51000,
+  "behaviour": "Visual reel impulse buyer",
+  "behaviour_how": "Discovers plugins via Instagram Reels or YouTube tutorials and buys immediately if the demo looks magical.",
+  "objection": "I already use TextEvo 2 or Mister Horse for basic text animations",
+  "habit": "you switch between Premiere Pro for rough cuts and After Effects for hero motion titles"
+ },
+ {
+  "id": "P015",
+  "name": "Yusuf",
+  "age": 24,
+  "segment": "Freelance Video Editor (AE + Premiere Pro)",
+  "income": 63000,
+  "behaviour": "Native-workflow purist",
+  "behaviour_how": "Cares deeply that .aep files use clean native expressions and won't break on client machines.",
+  "objection": "I want to see a live demo or test a sample .aep before paying $49+",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P016",
+  "name": "Theo",
+  "age": 36,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 85000,
+  "behaviour": "Deadline time-saver",
+  "behaviour_how": "Buys any one-time tool under $60 that saves 2+ hours on an active client project.",
+  "objection": "Will my client need this plugin installed to open my .aep project file?",
+  "habit": "you build 10 to 25 text animations and lower-thirds every week in After Effects"
+ },
+ {
+  "id": "P017",
+  "name": "Alma",
+  "age": 27,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 92000,
+  "behaviour": "Deadline time-saver",
+  "behaviour_how": "Buys any one-time tool under $60 that saves 2+ hours on an active client project.",
+  "objection": "Is the Offline AI subtitle generator accurate and fast enough on my laptop without a cloud GPU?",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P018",
+  "name": "Freya",
+  "age": 25,
+  "segment": "Freelance Video Editor (AE + Premiere Pro)",
+  "income": 60000,
+  "behaviour": "Native-workflow purist",
+  "behaviour_how": "Cares deeply that .aep files use clean native expressions and won't break on client machines.",
+  "objection": "I already use TextEvo 2 or Mister Horse for basic text animations",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P019",
+  "name": "Harper",
+  "age": 41,
+  "segment": "Freelance Motion Designer & AE Animator",
+  "income": 87000,
+  "behaviour": "Free-script scavenger",
+  "behaviour_how": "Uses free NYOP scripts like TextEvo 2 unless a paid tool offers something impossible to do for free.",
+  "objection": "I want to see a live demo or test a sample .aep before paying $49+",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ },
+ {
+  "id": "P020",
+  "name": "Emma",
+  "age": 37,
+  "segment": "Freelance Video Editor (AE + Premiere Pro)",
+  "income": 45000,
+  "behaviour": "Deadline time-saver",
+  "behaviour_how": "Buys any one-time tool under $60 that saves 2+ hours on an active client project.",
+  "objection": "Will my client need this plugin installed to open my .aep project file?",
+  "habit": "you save motion design breakdowns on Instagram Reels into a reference folder"
+ }
+]

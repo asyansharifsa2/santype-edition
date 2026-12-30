@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "At the $39 launch price for Pro (or $59 for the AE + Premiere bundle), it sits right under my $60 no-brainer threshold and easily saves 2+ hours on 48-hour client turnarounds. Having offline Whisper.cpp captions, auto-sizing text boxes, and multi-rule kinetic type output as 100% native AE expressions means I can hand off packaged .aep files without plugin missing errors.",
+  "objection": "The pitch mentions local Whisper.cpp auto-captions, but doesn't share transcription speed benchmarks or word-error rates on a mid-range laptop without a dedicated cloud GPU.",
+  "would_change_my_mind": "If local Whisper.cpp transcription froze After Effects or took longer than real-time video playback on my laptop CPU, I would refund or downgrade to the $29 Standard Edition.",
+  "price_too_cheap": 19,
+  "price_cheap": 39,
+  "price_expensive": 59,
+  "price_too_expensive": 79
+}

@@ -1,0 +1,2943 @@
+/**
+ * ====================================================================
+ * SANLAB STUDIO — MASTER LICENSE & ACTIVATION ENGINE
+ * Cloudflare Worker + D1 Database
+ * Version: 2.1.0 (Enterprise SaaS Edition)
+ *
+ * Design Standards:
+ * - Linear / Vercel / Stripe Aesthetic
+ * - 0% Emoji, 100% Monochrome Inline SVG Icons
+ * - Embedded Official Favicon & Header Vector Logo
+ * - Desktop 2-Column Split Layout (> 900px)
+ * - Multi-language Switcher (ID / EN)
+ * - Comprehensive Admin Controls: Edit Modal, Delete, Bulk Actions,
+ *   Individual PC Unbind, Clear Logs & Structured Step Editor
+ * ====================================================================
+ */
+
+// --- SVG ICONS (Feather / Lucide Style: stroke="currentColor", stroke-width="1.8", fill="none") ---
+const ICONS = {
+  logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="28" height="28" style="vertical-align:middle;flex-shrink:0;">
+    <defs>
+      <radialGradient id="slbBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></radialGradient>
+      <linearGradient id="slbS" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+    </defs>
+    <rect width="1080" height="1080" rx="220" fill="url(#slbBg)"/>
+    <g transform="translate(540, 540) scale(26) translate(-16, -16)">
+      <path d="M23.5 6.5H11.2C8.6 6.5 6.5 8.5 6.5 11.1C6.5 13.5 8.2 15.3 10.7 15.8L19.8 17.6C20.5 17.7 21 18.3 21 19C21 19.8 20.4 20.4 19.5 20.4H8.5V25.5H20.8C23.4 25.5 25.5 23.5 25.5 20.9C25.5 18.5 23.8 16.7 21.3 16.2L12.2 14.4C11.5 14.3 11 13.7 11 13C11 12.2 11.6 11.6 12.5 11.6H23.5V6.5Z" fill="url(#slbS)"/>
+      <path d="M11.2 6.5H23.5" stroke="#93c5fd" stroke-width="0.8" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+  key: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`,
+  copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+  paste: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>`,
+  check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  bell: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+  shield: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg>`,
+  ban: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>`,
+  refresh: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>`,
+  plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+  monitor: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  shoppingBag: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  externalLink: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  instagram: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+  activity: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  layers: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+  sliders: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
+  send: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+  alertTriangle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  logOut: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+  code: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  edit: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+  download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  close: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+};
+
+const FAVICON_SVG = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Crect width='1080' height='1080' rx='220' fill='%230a0d14'/%3E%3Cpath d='M756 220H378c-88 0-159 68-159 155 0 82 58 143 143 160l307 61c24 3 41 23 41 48 0 27-20 48-51 48H287v173h415c88 0 159-68 159-156 0-82-58-143-143-159L411 489c-24-3-41-23-41-48 0-27 20-48 51-48h335V220z' fill='%233b82f6'/%3E%3C/svg%3E`;
+
+// --- CRYPTOGRAPHIC ENGINE (HMAC-SHA256 DETERMINISTIC UNLOCK CODE) ---
+async function generateUnlockCode(machineId, hmacSecret) {
+  const cleanId = String(machineId || '').trim().toUpperCase();
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(hmacSecret || 'SanlabSecretSalt#Santype2026!OfflineUnlock'),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(cleanId));
+  const hex = Array.from(new Uint8Array(signature))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+  return `UNLK-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+}
+
+function generateLicenseKey(prefix = 'SAN') {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let p1 = '', p2 = '', p3 = '';
+  for (let i = 0; i < 4; i++) p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+  for (let i = 0; i < 4; i++) p2 += chars.charAt(Math.floor(Math.random() * chars.length));
+  for (let i = 0; i < 4; i++) p3 += chars.charAt(Math.floor(Math.random() * chars.length));
+  return `${prefix}-${p1}-${p2}-${p3}`;
+}
+
+// Convert standard YouTube watch/share URLs to clean embed URLs
+function formatVideoUrl(url) {
+  if (!url) return '';
+  const trimmed = url.trim();
+  const watchMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  if (watchMatch) {
+    return `https://www.youtube.com/embed/${watchMatch[1]}`;
+  }
+  return trimmed;
+}
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With'
+    }
+  });
+}
+
+function htmlResponse(html, status = 200, extraHeaders = {}) {
+  return new Response(html, {
+    status,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      ...extraHeaders
+    }
+  });
+}
+
+// --- CLOUDFLARE WORKER MAIN DISPATCHER ---
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    const method = request.method;
+    const adminPath = (env.ADMIN_PATH || '/sanlab-hq-ctrl-9x7k').replace(/\/+$/, '');
+
+    if (method === 'OPTIONS') {
+      return new Response(null, {
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+          'Access-Control-Max-Age': '86400'
+        }
+      });
+    }
+
+    // STEALTH SECURITY: Decoy scanner traps
+    if (['/admin', '/wp-admin', '/login', '/dashboard', '/administrator', '/cpanel'].includes(path.toLowerCase())) {
+      return new Response('404 Not Found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain' }
+      });
+    }
+
+    try {
+      // 1. PUBLIC CUSTOMER ACTIVATOR PAGES
+      if (path === '/' || path === '/activate' || path === '/claim') {
+        return await handleCustomerPage(request, env);
+      }
+
+      // 2. CLIENT & WEB ACTIVATION API
+      if (path === '/api/activate' || path === '/api/claim') {
+        if (method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
+        return await handleApiActivate(request, env);
+      }
+
+      // 3. HEARTBEAT & SILENT KILL-SWITCH API (FOR AFTER EFFECTS)
+      if (path === '/api/heartbeat') {
+        if (method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
+        return await handleApiHeartbeat(request, env);
+      }
+
+      // 4. WEBHOOKS (GUMROAD & GENERIC MARKETPLACE)
+      if (path === '/webhook/gumroad') {
+        if (method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
+        return await handleWebhookGumroad(request, env);
+      }
+      if (path === '/webhook/marketplace') {
+        if (method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
+        return await handleWebhookMarketplace(request, env);
+      }
+
+      // 5. SECRET ADMIN DASHBOARD & ACTIONS (STEALTH ENDPOINT)
+      if (path === adminPath) {
+        return await handleAdminPage(request, env, adminPath);
+      }
+      if (path === `${adminPath}/login` && method === 'POST') {
+        return await handleAdminLogin(request, env, adminPath);
+      }
+      if (path === `${adminPath}/logout`) {
+        return await handleAdminLogout(adminPath);
+      }
+      if (path === '/api/admin/data') {
+        if (!isAdminAuthorized(request, env)) return jsonResponse({ error: 'Unauthorized' }, 401);
+        return await handleAdminGetData(request, env);
+      }
+      if (path === '/api/admin/action') {
+        if (!isAdminAuthorized(request, env)) return jsonResponse({ error: 'Unauthorized' }, 401);
+        return await handleAdminAction(request, env);
+      }
+
+      // 404 For anything else
+      return new Response('404 Not Found', { status: 404, headers: { 'Content-Type': 'text/plain' } });
+
+    } catch (err) {
+      console.error('Unhandled Worker Exception:', err);
+      return jsonResponse({ error: 'Internal Server Error', message: err.message }, 500);
+    }
+  }
+};
+
+// ====================================================================
+// SECTION A: CUSTOMER ACTIVATOR (/ & /activate) — 2-COLUMN SPLIT SAAS
+// ====================================================================
+async function handleCustomerPage(request, env) {
+  const db = env.sanlab_licenses_db;
+  const ip = request.headers.get('cf-connecting-ip') || '127.0.0.1';
+  const country = request.headers.get('cf-ipcountry') || 'ID';
+  const ua = request.headers.get('user-agent') || '';
+
+  if (db) {
+    db.prepare('INSERT INTO traffic_logs (action, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?)')
+      .bind('PAGE_VIEW', ip, country, ua, 'Customer Activator Pageview')
+      .run()
+      .catch(e => console.error('Traffic log error:', e));
+  }
+
+  // Structured site settings
+  let settings = {
+    guide_title: 'Adobe After Effects & Premiere Pro Activation Guide',
+    step_1_title: 'Open Extension Panel in After Effects',
+    step_1_desc: 'Launch Adobe After Effects, then open Window > Extensions > SANTYPE.',
+    step_2_title: 'Copy Machine Request Code',
+    step_2_desc: 'Click Settings or the Lock icon in the panel, then click [Copy Code] next to your Request Code (format: SAN-HWID-XXXX-XXXX).',
+    step_3_title: 'Generate Offline Unlock Code',
+    step_3_desc: 'Enter your License Key and Machine ID in the form on the left, then click Generate Unlock Code.',
+    step_4_title: 'Unlock Panel Permanently',
+    step_4_desc: 'Copy the UNLK-XXXX-XXXX-XXXX code and paste it into the After Effects panel. Your extension activates permanently!',
+    show_guide_video: '0',
+    guide_video_url: '',
+    show_guide_image: '0',
+    guide_image_url: '',
+    support_instagram_url: 'https://www.instagram.com/sanlab.studio/',
+    support_instagram_handle: '@sanlab.studio'
+  };
+  let marketplaces = [];
+
+  if (db) {
+    try {
+      const { results: sRows } = await db.prepare('SELECT key, value FROM site_settings').all();
+      if (sRows) {
+        for (const row of sRows) {
+          settings[row.key] = row.value;
+        }
+      }
+      const { results: mRows } = await db.prepare('SELECT name, url, badge FROM marketplaces WHERE is_active = 1 ORDER BY sort_order ASC, id ASC').all();
+      if (mRows) marketplaces = mRows;
+    } catch (e) {
+      console.error('Settings load error:', e);
+    }
+  }
+
+  const storesHtml = marketplaces.map(m => `
+    <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener" class="store-badge-card">
+      <div class="store-badge-icon">${ICONS.shoppingBag}</div>
+      <div class="store-badge-info">
+        <span class="store-badge-name">${escapeHtml(m.name)}</span>
+        <span class="store-badge-tag">${escapeHtml(m.badge || 'Official Store')}</span>
+      </div>
+      <div class="store-badge-arrow">${ICONS.externalLink}</div>
+    </a>
+  `).join('');
+
+  const formattedVideoUrl = formatVideoUrl(settings.guide_video_url);
+  const showVideo = settings.show_guide_video === '1' && formattedVideoUrl;
+  const showImage = settings.show_guide_image === '1' && settings.guide_image_url;
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANTYPE — License Activation Portal | Sanlab Studio</title>
+  <link rel="icon" type="image/svg+xml" href="${FAVICON_SVG}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card-bg: rgba(16, 21, 31, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --input-bg: #090c13;
+      --input-border: #1e2638;
+      --accent: #3b82f6;
+      --accent-grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.09) 0%, transparent 60%);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 20px 60px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* NAVBAR */
+    .header-nav {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-titles { display: flex; flex-direction: column; }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 5px 11px;
+      border-radius: 20px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .btn-lang {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-lang:hover { border-color: var(--accent); }
+
+    .nav-support-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.02);
+      transition: all 0.2s;
+    }
+    .nav-support-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* 2-COLUMN SPLIT CONTAINER */
+    .portal-grid {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 900px) {
+      .portal-grid {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 40px -15px rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #fff;
+    }
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    /* FORM STYLING */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .btn-paste {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+    }
+    .btn-paste:hover { text-decoration: underline; }
+
+    .input-wrap { position: relative; }
+    .form-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: var(--mono);
+      outline: none;
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-input::placeholder {
+      font-family: var(--font);
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent-grad);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s;
+      margin-top: 6px;
+    }
+    .btn-submit:hover {
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+      transform: translateY(-1px);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* UNLOCK RESULT CARD */
+    .result-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .result-box.error {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .result-head {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .result-body {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .result-code-wrap {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .result-code {
+      flex: 1;
+      background: #06090e;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 1px;
+      user-select: all;
+    }
+    .btn-copy {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 0 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-copy:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* RIGHT COLUMN: STEP-BY-STEP TIMELINE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .timeline-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .timeline-content { flex: 1; }
+    .timeline-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 3px;
+    }
+    .timeline-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* MEDIA MOCKUP FRAME */
+    .mockup-frame {
+      margin-top: 22px;
+      background: #090c13;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .mockup-header {
+      height: 28px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 6px;
+    }
+    .mockup-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2a3447;
+    }
+    .mockup-body { padding: 0; }
+    .mockup-img { width: 100%; display: block; }
+    .mockup-video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    .mockup-video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* STORES GRID */
+    .stores-section { margin-top: 24px; }
+    .stores-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stores-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 500px) {
+      .stores-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .store-badge-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .store-badge-card:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.05);
+      transform: translateY(-1px);
+    }
+    .store-badge-icon { color: var(--accent); display: flex; }
+    .store-badge-info { flex: 1; display: flex; flex-direction: column; }
+    .store-badge-name { font-size: 12.5px; font-weight: 600; }
+    .store-badge-tag { font-size: 10.5px; color: var(--text-muted); }
+    .store-badge-arrow { color: var(--text-muted); display: flex; }
+
+    .footer-bar {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="header-nav">
+    <a href="/activate" class="brand-group">
+      ${ICONS.logo}
+      <div class="brand-titles">
+        <span class="brand-name">SANTYPE EDITION</span>
+        <span class="brand-sub">Sanlab Studio License Gateway</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="txtStatusPill">System Operational • Offline Generator</span>
+      </div>
+      
+      <a href="${escapeHtml(settings.support_instagram_url)}" target="_blank" rel="noopener" class="nav-support-link">
+        ${ICONS.instagram}
+        <span>${escapeHtml(settings.support_instagram_handle)}</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2-COLUMN PORTAL GRID -->
+  <main class="portal-grid">
+
+    <!-- LEFT COLUMN: ACTIVATION FORM -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <section class="card">
+        <h1 class="card-title" id="txtCardTitle">${ICONS.key} License Activation Portal</h1>
+        <p class="card-subtitle" id="txtCardSub">Generate official offline unlock codes for Adobe After Effects. 100% operational in air-gapped or firewall-restricted studios.</p>
+
+        <form id="claimForm">
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="inpLicenseKey" id="lblKey">License Key / Purchase Key</label>
+              <button type="button" class="btn-paste" onclick="pasteToInput('inpLicenseKey')">${ICONS.paste} <span id="lblPaste1">Paste</span></button>
+            </div>
+            <div class="input-wrap">
+              <input type="text" id="inpLicenseKey" class="form-input" placeholder="e.g. SAN-XXXX-XXXX or Gumroad Key" required autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="inpMachineId" id="lblHwid">Machine ID (Request Code from After Effects)</label>
+              <button type="button" class="btn-paste" onclick="pasteToInput('inpMachineId')">${ICONS.paste} <span id="lblPaste2">Paste</span></button>
+            </div>
+            <div class="input-wrap">
+              <input type="text" id="inpMachineId" class="form-input" placeholder="e.g. SAN-HWID-9723A433-A5E95C3F" required autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+
+          <button type="submit" id="btnSubmit" class="btn-submit">
+            ${ICONS.key}
+            <span id="lblBtnSubmit">Generate Unlock Code</span>
+          </button>
+        </form>
+
+        <div id="resultBox" class="result-box">
+          <div id="resultHead" class="result-head"></div>
+          <div id="resultBody" class="result-body"></div>
+          <div id="codeWrap" class="result-code-wrap" style="display:none;">
+            <input type="text" id="outUnlockCode" class="result-code" readonly>
+            <button type="button" id="btnCopyCode" class="btn-copy">
+              ${ICONS.copy}
+              <span id="copyLabel">Copy Code</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFICIAL STORES (BOTTOM LEFT) -->
+      ${marketplaces.length > 0 ? `
+      <section class="card" style="padding:22px;">
+        <div class="stores-title" id="lblOfficialStores">Official Verified Stores</div>
+        <div class="stores-grid">
+          ${storesHtml}
+        </div>
+      </section>
+      ` : ''}
+    </div>
+
+    <!-- RIGHT COLUMN: STEP-BY-STEP TIMELINE & MEDIA MOCKUP -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <section class="card">
+        <h2 class="card-title">${ICONS.shield} <span id="txtGuideTitle">${escapeHtml(settings.guide_title)}</span></h2>
+        
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-badge">1</div>
+            <div class="timeline-content">
+              <div class="timeline-title" id="txtStep1Title">${escapeHtml(settings.step_1_title)}</div>
+              <div class="timeline-desc" id="txtStep1Desc">${escapeHtml(settings.step_1_desc)}</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">2</div>
+            <div class="timeline-content">
+              <div class="timeline-title" id="txtStep2Title">${escapeHtml(settings.step_2_title)}</div>
+              <div class="timeline-desc" id="txtStep2Desc">${escapeHtml(settings.step_2_desc)}</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">3</div>
+            <div class="timeline-content">
+              <div class="timeline-title" id="txtStep3Title">${escapeHtml(settings.step_3_title)}</div>
+              <div class="timeline-desc" id="txtStep3Desc">${escapeHtml(settings.step_3_desc)}</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">4</div>
+            <div class="timeline-content">
+              <div class="timeline-title" id="txtStep4Title">${escapeHtml(settings.step_4_title)}</div>
+              <div class="timeline-desc" id="txtStep4Desc">${escapeHtml(settings.step_4_desc)}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DYNAMIC MEDIA (SHOWN ONLY IF CONFIGURED BY ADMIN) -->
+        ${showVideo ? `
+        <div class="mockup-frame">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-body mockup-video-wrap">
+            <iframe src="${escapeHtml(formattedVideoUrl)}" allowfullscreen></iframe>
+          </div>
+        </div>
+        ` : ''}
+
+        ${showImage ? `
+        <div class="mockup-frame">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-body">
+            <img src="${escapeHtml(settings.guide_image_url)}" alt="Panduan Visual" class="mockup-img" onerror="this.parentElement.parentElement.style.display='none'">
+          </div>
+        </div>
+        ` : ''}
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="footer-bar">
+    <p>&copy; 2026 Sanlab Studio. High-performance creative software engineering.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('claimForm');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const resultBox = document.getElementById('resultBox');
+    const resultHead = document.getElementById('resultHead');
+    const resultBody = document.getElementById('resultBody');
+    const codeWrap = document.getElementById('codeWrap');
+    const outUnlockCode = document.getElementById('outUnlockCode');
+    const btnCopyCode = document.getElementById('btnCopyCode');
+    const copyLabel = document.getElementById('copyLabel');
+    const btnLangToggle = document.getElementById('btnLangToggle');
+
+    // Pure English Configuration
+    try {
+      localStorage.removeItem('santype_portal_lang');
+    } catch(e) {}
+
+    // Quick Paste Handler
+    async function pasteToInput(inputId) {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) document.getElementById(inputId).value = text.trim();
+      } catch (e) {
+        alert('Clipboard access denied. Please paste manually (Ctrl+V / Cmd+V).');
+      }
+    }
+
+    // Submit Handler
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const licenseKey = document.getElementById('inpLicenseKey').value.trim();
+      const machineId = document.getElementById('inpMachineId').value.trim();
+
+      if (!licenseKey || !machineId) return;
+
+      
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = '${ICONS.refresh} <span>Verifying...</span>';
+      resultBox.style.display = 'none';
+      codeWrap.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/activate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ license_key: licenseKey, machine_id: machineId })
+        });
+        const data = await res.json();
+
+        resultBox.style.display = 'block';
+
+        if (res.ok && data.success && data.unlock_code) {
+          resultBox.className = 'result-box';
+          resultHead.innerHTML = '${ICONS.check} License Verified & Active';
+          resultBody.innerHTML = 'Your offline unlock certificate has been generated. Copy the code below and paste it into the After Effects panel.';
+          outUnlockCode.value = data.unlock_code;
+          codeWrap.style.display = 'flex';
+        } else {
+          resultBox.className = 'result-box error';
+          resultHead.innerHTML = '${ICONS.alertTriangle} Activation Failed';
+          resultBody.innerHTML = data.error || 'The entered License Key or Machine Request Code could not be verified.';
+        }
+      } catch (err) {
+        resultBox.style.display = 'block';
+        resultBox.className = 'result-box error';
+        resultHead.innerHTML = '${ICONS.alertTriangle} Connection Error';
+        resultBody.innerHTML = 'Unable to connect to verification server. Please check your internet connection.';
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '${ICONS.key} <span>Generate Unlock Code</span>';
+      }
+    });
+
+    btnCopyCode.addEventListener('click', () => {
+      outUnlockCode.select();
+      navigator.clipboard.writeText(outUnlockCode.value);
+      copyLabel.textContent = 'Copied!';
+      setTimeout(() => { copyLabel.textContent = 'Copy Code'; }, 2000);
+    });
+  </script>
+</body>
+</html>`;
+
+  return htmlResponse(html);
+}
+
+// ====================================================================
+// SECTION B: CLIENT & WEB ACTIVATION API (/api/activate & /api/claim)
+// ====================================================================
+async function handleApiActivate(request, env) {
+  const db = env.sanlab_licenses_db;
+  const ip = request.headers.get('cf-connecting-ip') || '127.0.0.1';
+  const country = request.headers.get('cf-ipcountry') || 'ID';
+  const ua = request.headers.get('user-agent') || '';
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const rawKey = String(body.license_key || body.key || body.identifier || '').trim();
+  const rawMachineId = String(body.machine_id || body.hwid || '').trim().toUpperCase();
+  const deviceLabel = String(body.device_label || '').trim() || 'Workstation';
+
+  if (!rawKey || !rawMachineId) {
+    return jsonResponse({ success: false, error: 'License Key and Machine ID are required.' }, 400);
+  }
+
+  if (!db) {
+    return jsonResponse({ success: false, error: 'Database service unavailable.' }, 500);
+  }
+
+  let license = await db.prepare(
+    'SELECT * FROM licenses WHERE license_key = ? OR order_id = ? LIMIT 1'
+  ).bind(rawKey, rawKey).first();
+
+  // Smart Tolerant Matching: Case-insensitive & Homoglyph Resolution (I vs l vs 1)
+  // Prevents user rejection when Gumroad base64 characters (e.g. 'l' lowercase L vs 'I' uppercase i) are mistyped
+  if (!license) {
+    license = await db.prepare(
+      'SELECT * FROM licenses WHERE LOWER(license_key) = LOWER(?) OR LOWER(order_id) = LOWER(?) LIMIT 1'
+    ).bind(rawKey, rawKey).first();
+  }
+
+  if (!license) {
+    const swapVariants = [
+      rawKey.replace(/I/g, 'l'),
+      rawKey.replace(/l/g, 'I'),
+      rawKey.replace(/1/g, 'l'),
+      rawKey.replace(/1/g, 'I'),
+      rawKey.replace(/O/g, '0'),
+      rawKey.replace(/0/g, 'O')
+    ];
+    for (const variant of swapVariants) {
+      if (variant !== rawKey) {
+        license = await db.prepare(
+          'SELECT * FROM licenses WHERE license_key = ? OR order_id = ? OR LOWER(license_key) = LOWER(?) OR LOWER(order_id) = LOWER(?) LIMIT 1'
+        ).bind(variant, variant, variant, variant).first();
+        if (license) break;
+      }
+    }
+  }
+
+  // Fallback Gumroad verify
+  if (!license && env.GUMROAD_PRODUCT_PERMALINK) {
+    try {
+      const gumroadRes = await fetch('https://api.gumroad.com/v2/licenses/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          product_permalink: env.GUMROAD_PRODUCT_PERMALINK,
+          license_key: rawKey,
+          increment_uses_count: 'false'
+        })
+      });
+
+      if (gumroadRes.ok) {
+        const gData = await gumroadRes.json();
+        if (gData.success) {
+          const purchase = gData.purchase || {};
+          const customerName = purchase.full_name || purchase.email || 'Gumroad Customer';
+          const customerEmail = purchase.email || '';
+          const orderId = purchase.sale_id || '';
+
+          const ins = await db.prepare(`
+            INSERT INTO licenses (license_key, order_id, customer_name, customer_email, source, status, max_devices, notes)
+            VALUES (?, ?, ?, ?, 'Gumroad', 'ACTIVE', 2, 'Auto-verified from Gumroad API')
+          `).bind(rawKey, orderId, customerName, customerEmail).run();
+
+          license = await db.prepare('SELECT * FROM licenses WHERE id = ?').bind(ins.meta.last_row_id).first();
+
+          await db.prepare(`
+            INSERT INTO notifications (type, title, message, metadata)
+            VALUES ('NEW_SALE', 'Pembelian Baru (Gumroad Auto-Verify)', ?, ?)
+          `).bind(
+            `${customerName} (${customerEmail}) - Key: ${rawKey}`,
+            JSON.stringify({ license_key: rawKey, source: 'Gumroad', email: customerEmail })
+          ).run();
+        }
+      }
+    } catch (gErr) {
+      console.error('Gumroad verify fallback error:', gErr);
+    }
+  }
+
+  if (!license) {
+    await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind('OVER_LIMIT_DENIED', rawKey, rawMachineId, ip, country, ua, 'License Key Not Found')
+      .run().catch(() => {});
+
+    return jsonResponse({
+      success: false,
+      error: 'License Key not found. Please verify your purchase key from your order confirmation email.'
+    }, 404);
+  }
+
+  if (license.status === 'BANNED') {
+    await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind('KILL_SWITCH_TRIGGERED', license.license_key, rawMachineId, ip, country, ua, 'Activation attempted on BANNED license')
+      .run().catch(() => {});
+
+    return jsonResponse({
+      success: false,
+      error: 'This license has been suspended. Please contact @sanlab.studio support for assistance.'
+    }, 403);
+  }
+
+  const { results: activations } = await db.prepare(
+    'SELECT * FROM activations WHERE license_id = ?'
+  ).bind(license.id).all();
+
+  const boundDevices = activations || [];
+  const existingActivation = boundDevices.find(a => a.machine_id === rawMachineId);
+  const unlockCode = await generateUnlockCode(rawMachineId, env.HMAC_SECRET);
+
+  if (existingActivation) {
+    await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind('ACTIVATE_OK', license.license_key, rawMachineId, ip, country, ua, 'Re-issued code to existing machine')
+      .run().catch(() => {});
+
+    return jsonResponse({
+      success: true,
+      unlock_code: unlockCode,
+      status: 'ACTIVE',
+      devices_used: boundDevices.length,
+      max_devices: license.max_devices,
+      reissue: true
+    });
+  }
+
+  if (boundDevices.length >= license.max_devices) {
+    await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind('OVER_LIMIT_DENIED', license.license_key, rawMachineId, ip, country, ua, `Device limit reached (${boundDevices.length}/${license.max_devices})`)
+      .run().catch(() => {});
+
+    await db.prepare(`
+      INSERT INTO notifications (type, title, message, metadata)
+      VALUES ('SECURITY_ALERT', 'Batas Perangkat Terlampaui', ?, ?)
+    `).bind(
+      `Lisensi ${license.license_key} (${license.customer_name || 'Pembeli'}) mencoba aktivasi PC ke-${boundDevices.length + 1} dengan HWID ${rawMachineId}`,
+      JSON.stringify({ license_key: license.license_key, machine_id: rawMachineId, bound_count: boundDevices.length })
+    ).run().catch(() => {});
+
+    return jsonResponse({
+      success: false,
+      error: `Maximum device limit of ${license.max_devices} reached. Contact @sanlab.studio on Instagram if you upgraded your machine.`
+    }, 403);
+  }
+
+  await db.prepare(`
+    INSERT INTO activations (license_id, machine_id, device_label, unlock_code, ip_address, country, user_agent)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).bind(license.id, rawMachineId, deviceLabel, unlockCode, ip, country, ua).run();
+
+  await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind('ACTIVATE_OK', license.license_key, rawMachineId, ip, country, ua, `New device bound (${boundDevices.length + 1}/${license.max_devices})`)
+    .run().catch(() => {});
+
+  await db.prepare(`
+    INSERT INTO notifications (type, title, message, metadata)
+    VALUES ('NEW_DEVICE', 'Perangkat Baru Terikat', ?, ?)
+  `).bind(
+    `${license.customer_name || 'User'} (${license.license_key}) mengaktifkan PC slot ${boundDevices.length + 1}/${license.max_devices} (HWID: ${rawMachineId})`,
+    JSON.stringify({ license_key: license.license_key, machine_id: rawMachineId, slot: boundDevices.length + 1 })
+  ).run().catch(() => {});
+
+  return jsonResponse({
+    success: true,
+    unlock_code: unlockCode,
+    status: 'ACTIVE',
+    devices_used: boundDevices.length + 1,
+    max_devices: license.max_devices,
+    reissue: false
+  });
+}
+
+// ====================================================================
+// SECTION C: HEARTBEAT & SILENT KILL-SWITCH (/api/heartbeat)
+// ====================================================================
+async function handleApiHeartbeat(request, env) {
+  const db = env.sanlab_licenses_db;
+  const ip = request.headers.get('cf-connecting-ip') || '127.0.0.1';
+  const country = request.headers.get('cf-ipcountry') || 'ID';
+  const ua = request.headers.get('user-agent') || '';
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ status: 'ACTIVE' });
+  }
+
+  const rawKey = String(body.license_key || '').trim();
+  const rawMachineId = String(body.machine_id || '').trim().toUpperCase();
+
+  if (!rawKey || !db) return jsonResponse({ status: 'ACTIVE' });
+
+  const license = await db.prepare(
+    'SELECT * FROM licenses WHERE license_key = ? LIMIT 1'
+  ).bind(rawKey).first();
+
+  if (!license) return jsonResponse({ status: 'ACTIVE' });
+
+  await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, ip_address, country, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind('HEARTBEAT_PING', rawKey, rawMachineId, ip, country, ua, `Status: ${license.status}`)
+    .run().catch(() => {});
+
+  if (license.status === 'BANNED') {
+    return jsonResponse({
+      status: 'BANNED',
+      action: 'WIPE_LOCAL_LICENSE',
+      message: 'License has been revoked.'
+    });
+  }
+
+  return jsonResponse({ status: 'ACTIVE', server_time: new Date().toISOString() });
+}
+
+// ====================================================================
+// SECTION D: STORE WEBHOOKS (GUMROAD & GENERIC MARKETPLACE)
+// ====================================================================
+async function handleWebhookGumroad(request, env) {
+  const db = env.sanlab_licenses_db;
+  if (!db) return jsonResponse({ error: 'DB Unavailable' }, 500);
+
+  const rawBody = await request.text();
+  const contentType = request.headers.get('content-type') || '';
+
+  let data = {};
+  if (contentType.includes('application/json')) {
+    try { data = JSON.parse(rawBody); } catch {}
+  } else {
+    try {
+      const params = new URLSearchParams(rawBody);
+      for (const [key, val] of params.entries()) {
+        data[key] = val;
+      }
+    } catch {}
+  }
+
+  const isTest = data.test === 'true' || data.is_test === 'true' || data.dummy === 'true';
+  const orderId = data.sale_id || data.order_id || (isTest ? 'TEST-PING-GUMROAD' : '');
+  const customerEmail = data.email || (isTest ? 'test@gumroad.com' : 'customer@gumroad.com');
+  const customerName = data.full_name || data.name || (isTest ? 'Gumroad Test Ping' : 'Gumroad Buyer');
+  const price = data.price ? `$${(data.price / 100).toFixed(2)}` : '$0';
+  let licenseKey = data.license_key || data.key || '';
+
+  if (isTest || !licenseKey) {
+    if (!licenseKey) {
+      licenseKey = isTest ? 'SAN-TEST-GUMROAD' : generateLicenseKey('SAN');
+    }
+  }
+
+  if (isTest) {
+    await db.prepare(`
+      INSERT INTO notifications (type, title, message, metadata)
+      VALUES ('NEW_SALE', 'Test Ping Berhasil (Gumroad)', ?, ?)
+    `).bind(
+      `Webhook Gumroad terhubung sempurna! Test ping berhasil diterima dari seller_id: ${data.seller_id || env.GUMROAD_SELLER_ID || 'Verified'}`,
+      JSON.stringify({ test: true, order_id: orderId, seller_id: data.seller_id || env.GUMROAD_SELLER_ID })
+    ).run().catch(() => {});
+
+    await db.prepare('INSERT INTO traffic_logs (action, details) VALUES (?, ?)')
+      .bind('NEW_SALE', `Gumroad Test Ping Verified (HTTP 200 OK)`)
+      .run().catch(() => {});
+
+    return jsonResponse({
+      success: true,
+      message: 'Gumroad test ping verified and accepted',
+      test: true
+    }, 200);
+  }
+
+  await db.prepare(`
+    INSERT INTO licenses (license_key, order_id, customer_name, customer_email, source, status, max_devices, notes)
+    VALUES (?, ?, ?, ?, 'Gumroad', 'ACTIVE', 2, ?)
+    ON CONFLICT(license_key) DO UPDATE SET
+      order_id = excluded.order_id,
+      customer_name = excluded.customer_name,
+      customer_email = excluded.customer_email,
+      updated_at = CURRENT_TIMESTAMP
+  `).bind(licenseKey, orderId, customerName, customerEmail, `Purchased at ${price}`).run();
+
+  await db.prepare(`
+    INSERT INTO notifications (type, title, message, metadata)
+    VALUES ('NEW_SALE', 'Pembelian Baru (Gumroad)', ?, ?)
+  `).bind(
+    `${customerName} (${customerEmail}) membeli seharga ${price}. Key: ${licenseKey}`,
+    JSON.stringify({ license_key: licenseKey, order_id: orderId, price, source: 'Gumroad' })
+  ).run();
+
+  await db.prepare('INSERT INTO traffic_logs (action, license_key, details) VALUES (?, ?, ?)')
+    .bind('NEW_SALE', licenseKey, `Gumroad Sale: ${orderId} (${price})`)
+    .run().catch(() => {});
+
+  return jsonResponse({ success: true, message: 'Gumroad webhook processed', license_key: licenseKey });
+}
+
+async function handleWebhookMarketplace(request, env) {
+  const db = env.sanlab_licenses_db;
+  if (!db) return jsonResponse({ error: 'DB Unavailable' }, 500);
+
+  let data;
+  try { data = await request.json(); } catch { return jsonResponse({ error: 'Invalid JSON' }, 400); }
+
+  const licenseKey = data.license_key || generateLicenseKey('SAN');
+  const orderId = data.order_id || '';
+  const customerEmail = data.customer_email || data.email || '';
+  const customerName = data.customer_name || data.name || 'Marketplace Buyer';
+  const source = data.source || 'Marketplace';
+  const price = data.price || '-';
+
+  await db.prepare(`
+    INSERT INTO licenses (license_key, order_id, customer_name, customer_email, source, status, max_devices, notes)
+    VALUES (?, ?, ?, ?, ?, 'ACTIVE', 2, ?)
+    ON CONFLICT(license_key) DO UPDATE SET
+      order_id = excluded.order_id,
+      customer_name = excluded.customer_name,
+      customer_email = excluded.customer_email,
+      updated_at = CURRENT_TIMESTAMP
+  `).bind(licenseKey, orderId, customerName, customerEmail, source, `Price: ${price}`).run();
+
+  await db.prepare(`
+    INSERT INTO notifications (type, title, message, metadata)
+    VALUES ('NEW_SALE', ?, ?, ?)
+  `).bind(
+    `Pembelian Baru (${source})`,
+    `${customerName} (${customerEmail}) - Key: ${licenseKey}`,
+    JSON.stringify({ license_key: licenseKey, source, price })
+  ).run();
+
+  return jsonResponse({ success: true, license_key: licenseKey });
+}
+
+// ====================================================================
+// SECTION E: SECRET ADMIN DASHBOARD (/sanlab-hq-ctrl-9x7k)
+// ====================================================================
+function isAdminAuthorized(request, env) {
+  const secret = env.ADMIN_SECRET || 'SanlabAdmin#2026!Santype';
+  const authHeader = request.headers.get('authorization') || '';
+  if (authHeader.startsWith('Bearer ') && authHeader.slice(7).trim() === secret) return true;
+  const cookie = request.headers.get('cookie') || '';
+  const match = cookie.match(/sanlab_admin_token=([^;]+)/);
+  if (match && match[1].trim() === secret) return true;
+  return false;
+}
+
+async function handleAdminLogin(request, env, adminPath) {
+  const formData = await request.formData();
+  const password = formData.get('password') || '';
+  const secret = env.ADMIN_SECRET || 'SanlabAdmin#2026!Santype';
+
+  if (password === secret) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        'Location': adminPath,
+        'Set-Cookie': `sanlab_admin_token=${secret}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800`
+      }
+    });
+  }
+  return htmlResponse(renderAdminLoginForm(adminPath, 'Password salah. Silakan periksa kembali.'), 401);
+}
+
+function handleAdminLogout(adminPath) {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      'Location': adminPath,
+      'Set-Cookie': 'sanlab_admin_token=; Path=/; HttpOnly; Max-Age=0'
+    }
+  });
+}
+
+function renderAdminLoginForm(adminPath, errorMsg = '') {
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanlab Studio — Secret Admin Login</title>
+  <link rel="icon" type="image/svg+xml" href="${FAVICON_SVG}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card-bg: rgba(16, 21, 31, 0.9);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #3b82f6;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --font: 'Inter', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 60%);
+      color: var(--text);
+      font-family: var(--font);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .brand-logo-wrap { display: inline-flex; margin-bottom: 16px; }
+    .login-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .login-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+    .form-input {
+      width: 100%;
+      background: #090c13;
+      border: 1px solid #1e2638;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="brand-logo-wrap">${ICONS.logo}</div>
+    <h1 class="login-title">Sanlab HQ Control Center</h1>
+    <p class="login-sub">Masukkan password master untuk membuka dashboard lisensi.</p>
+    ${errorMsg ? `<div class="error-msg">${ICONS.alertTriangle} <span>${escapeHtml(errorMsg)}</span></div>` : ''}
+    <form method="POST" action="${adminPath}/login">
+      <input type="password" name="password" class="form-input" placeholder="Admin Secret Password" required autofocus>
+      <button type="submit" class="btn-login">${ICONS.lock} <span>Buka Dashboard</span></button>
+    </form>
+  </div>
+</body>
+</html>`;
+}
+
+async function handleAdminPage(request, env, adminPath) {
+  if (!isAdminAuthorized(request, env)) {
+    return htmlResponse(renderAdminLoginForm(adminPath));
+  }
+
+  const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanlab Studio — Secret Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="${FAVICON_SVG}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --sidebar-bg: #0a0d14;
+      --card-bg: rgba(16, 21, 31, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --input-bg: #090c13;
+      --input-border: #1e2638;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --text: #f8fafc;
+      --text-muted: #8b99b0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --font: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .sidebar-title { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; }
+    .sidebar-sub { font-size: 10px; color: var(--text-muted); }
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+    
+    .sidebar-footer {
+      padding: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+    .btn-logout {
+      width: 100%;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-logout:hover { background: rgba(239, 68, 68, 0.16); }
+
+    /* CONTENT WRAPPER */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      height: 56px;
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--card-border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .topbar-title { font-size: 15px; font-weight: 700; }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    
+    /* NOTIFICATION CENTER */
+    .notif-wrap { position: relative; }
+    .btn-notif {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .btn-notif:hover { border-color: var(--accent); }
+    .notif-badge {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 10px;
+      border: 2px solid var(--sidebar-bg);
+    }
+    .notif-dropdown {
+      position: absolute;
+      top: 42px; right: 0;
+      width: 360px;
+      background: #0f1420;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+      z-index: 1000;
+      display: none;
+    }
+    .notif-dropdown.show { display: block; }
+    .notif-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+    .notif-list { max-height: 320px; overflow-y: auto; }
+    .notif-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 12px;
+    }
+    .notif-item.unread { background: rgba(59, 130, 246, 0.08); }
+    .notif-time { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* VIEW PANES */
+    .main-body {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .view-pane { display: none; }
+    .view-pane.active { display: block; }
+
+    /* METRICS GRID */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .metric-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; }
+    .metric-val { font-size: 24px; font-weight: 700; color: #fff; font-family: var(--mono); }
+    
+    /* PANELS & TABLES */
+    .card-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .panel-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--card-border);
+      color: #cbd5e1;
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .badge.active { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge.banned { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .badge.source { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+    .btn-action {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 5px 9px;
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    .btn-action:hover { background: rgba(255,255,255,0.08); }
+    .btn-action.danger { color: #f87171; border-color: rgba(239, 68, 68, 0.3); }
+    .btn-action.danger:hover { background: rgba(239, 68, 68, 0.15); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .inp-field {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .inp-field:focus { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: #2563eb; }
+
+    /* BULK ACTION BAR */
+    .bulk-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-content {
+      width: 100%;
+      max-width: 600px;
+      background: #0f1420;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .modal-title { font-size: 16px; font-weight: 700; }
+    .btn-close-modal {
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+    }
+    .btn-close-modal:hover { color: #fff; }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast-alert {
+      background: #1e293b;
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 16px;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: slideIn 0.3s ease;
+      font-size: 12px;
+    }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      ${ICONS.logo}
+      <div>
+        <div class="sidebar-title">SANLAB HQ</div>
+        <div class="sidebar-sub">Enterprise License CMS</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-tab="tab-licenses">${ICONS.key} <span>Manajemen Lisensi</span></button>
+      <button class="nav-btn" data-tab="tab-traffic">${ICONS.activity} <span>Traffic &amp; Tracking</span></button>
+      <button class="nav-btn" data-tab="tab-keygen">${ICONS.send} <span>Manual DM Keygen</span></button>
+      <button class="nav-btn" data-tab="tab-cms">${ICONS.sliders} <span>CMS &amp; Toko</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="${adminPath}/logout" class="btn-logout">${ICONS.logOut} <span>Keluar</span></a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content-area">
+    <header class="topbar">
+      <div class="topbar-title" id="pageHeading">Manajemen Lisensi</div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-action" onclick="clearLogsPrompt()">${ICONS.trash} Bersihkan Log</button>
+        <div class="notif-wrap">
+          <button type="button" class="btn-notif" id="btnToggleNotif">
+            ${ICONS.bell}
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-head">
+              <span>Notifikasi Baru</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="btnMarkAllRead" style="background:none;border:none;color:var(--accent);font-size:11px;cursor:pointer;">Tandai Dibaca</button>
+                <button type="button" id="btnClearNotifs" style="background:none;border:none;color:#f87171;font-size:11px;cursor:pointer;">Hapus Semua</button>
+              </div>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-body">
+
+      <!-- TAB: MANAJEMEN LISENSI -->
+      <section id="tab-licenses" class="view-pane active">
+        <div class="card-panel">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.plus} Buat Lisensi Baru / Batch Stok Lynk.id</h2>
+          </div>
+          <form id="formCreateLicense">
+            <div class="form-row">
+              <input type="text" id="inpCustName" class="inp-field" placeholder="Nama Pembeli / Label">
+              <input type="email" id="inpCustEmail" class="inp-field" placeholder="Email Pembeli">
+              <select id="inpSource" class="inp-field">
+                <option value="Lynk.id">Lynk.id (Voucher Stok)</option>
+                <option value="Gumroad">Gumroad</option>
+                <option value="Mayar">Mayar</option>
+                <option value="Direct DM">Direct DM</option>
+                <option value="Manual">Manual</option>
+              </select>
+              <select id="inpBatchCount" class="inp-field">
+                <option value="1">Buat 1 Lisensi</option>
+                <option value="10">Batch: 10 Lisensi</option>
+                <option value="50">Batch: 50 Lisensi</option>
+                <option value="100">Batch: 100 Lisensi</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">${ICONS.key} <span>Generate Lisensi</span></button>
+          </form>
+          <div id="batchResult" style="margin-top:14px;display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:11.5px;color:var(--text-muted);">Hasil Batch Key:</span>
+              <button type="button" class="btn-action" onclick="copyBatchKeys()">${ICONS.copy} Salin Semua Key</button>
+            </div>
+            <textarea id="batchKeysArea" class="inp-field" rows="4" readonly style="font-family:var(--mono);font-size:12px;"></textarea>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.layers} Daftar Lisensi</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="inpSearchLicense" class="inp-field" style="width:200px;" placeholder="Cari Key / Pembeli / Email...">
+              <select id="filterStatus" class="inp-field" style="width:110px;">
+                <option value="ALL">Status: Semua</option>
+                <option value="ACTIVE">Active</option>
+                <option value="BANNED">Banned</option>
+              </select>
+              <select id="filterSource" class="inp-field" style="width:110px;">
+                <option value="ALL">Toko: Semua</option>
+                <option value="Gumroad">Gumroad</option>
+                <option value="Lynk.id">Lynk.id</option>
+                <option value="Direct DM">Direct DM</option>
+                <option value="Manual">Manual</option>
+              </select>
+              <button type="button" class="btn-action" onclick="copyVisibleKeys()">${ICONS.copy} Salin Key</button>
+              <button type="button" class="btn-action" onclick="exportCsv()">${ICONS.download} CSV</button>
+            </div>
+          </div>
+
+          <div id="bulkActionBar" class="bulk-bar" style="display:none;">
+            <span id="bulkCountLabel">0 lisensi dipilih</span>
+            <button type="button" class="btn-action danger" onclick="bulkDeleteSelected()">${ICONS.trash} Hapus Terpilih</button>
+            <button type="button" class="btn-action" onclick="bulkBanSelected()">${ICONS.ban} Ban Terpilih</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30px;"><input type="checkbox" id="chkSelectAll"></th>
+                <th>License Key</th>
+                <th>Pembeli / Email</th>
+                <th>Asal Toko</th>
+                <th>Status</th>
+                <th>Slot PC</th>
+                <th>Dibuat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tblLicenses"><tr><td colspan="8" style="text-align:center;">Memuat lisensi...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: TRAFFIC & TRACKING -->
+      <section id="tab-traffic" class="view-pane">
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-label">Total Page Views</div><div class="metric-val" id="mPageviews">0</div></div>
+          <div class="metric-card"><div class="metric-label">Lisensi Aktif</div><div class="metric-val" id="mActiveLicenses">0</div></div>
+          <div class="metric-card"><div class="metric-label">Perangkat Terikat</div><div class="metric-val" id="mBoundDevices">0</div></div>
+          <div class="metric-card"><div class="metric-label">Akses Ditolak / Limit</div><div class="metric-val" id="mDeniedAttempts">0</div></div>
+          <div class="metric-card"><div class="metric-label">Lisensi Diblokir (Banned)</div><div class="metric-val" id="mBannedLicenses">0</div></div>
+        </div>
+
+        <div class="card-panel">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.activity} Live Tracking Log (Aktivitas Terbaru)</h2>
+            <div style="display:flex;gap:8px;">
+              <select id="filterLogAction" class="inp-field" style="width:140px;">
+                <option value="ALL">Aksi: Semua</option>
+                <option value="PAGE_VIEW">Pageview</option>
+                <option value="NEW_SALE">New Sale</option>
+                <option value="ACTIVATE_OK">Activate OK</option>
+                <option value="OVER_LIMIT_DENIED">Denied</option>
+                <option value="HEARTBEAT_PING">Heartbeat</option>
+              </select>
+              <button type="button" class="btn-action" onclick="loadDashboardData()">${ICONS.refresh} Refresh</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Aksi</th>
+                <th>License Key</th>
+                <th>Machine ID</th>
+                <th>Lokasi / IP</th>
+                <th>Rincian</th>
+              </tr>
+            </thead>
+            <tbody id="tblTrafficLogs"><tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: MANUAL DM KEYGEN -->
+      <section id="tab-keygen" class="view-pane">
+        <div class="card-panel" style="max-width: 600px;">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.send} Manual DM Unlock Generator</h2>
+          </div>
+          <p style="color:var(--text-muted);margin-bottom:16px;">
+            Gunakan alat ini jika pembeli menghubungi via DM Instagram @sanlab.studio dan kesulitan melakukan aktivasi sendiri. Masukkan Machine ID mereka untuk menghasilkan Unlock Code instan.
+          </p>
+
+          <form id="formDmKeygen">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label style="display:block;margin-bottom:6px;font-size:11.5px;color:var(--text-muted);">Machine ID Pembeli (SANT-XXXX-XXXX):</label>
+              <input type="text" id="inpDmHwid" class="inp-field" placeholder="contoh: SANT-9723-A433-A5E95C3F" required>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label style="display:block;margin-bottom:6px;font-size:11.5px;color:var(--text-muted);">Catatan Pembeli / Akun IG:</label>
+              <input type="text" id="inpDmNote" class="inp-field" placeholder="contoh: @username_instagram" required>
+            </div>
+            <button type="submit" class="btn-primary">${ICONS.key} <span>Generate Direct Unlock Code</span></button>
+          </form>
+
+          <div id="dmKeygenResult" style="margin-top:18px;display:none;background:var(--input-bg);border:1px solid var(--card-border);border-radius:8px;padding:16px;">
+            <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">Unlock Code Siap Kirim:</div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input type="text" id="outDmCode" class="inp-field" readonly style="font-family:var(--mono);font-weight:700;color:#38bdf8;">
+              <button type="button" class="btn-primary" onclick="copyDmCode()">${ICONS.copy} Salin</button>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);">License Key Tercatat: <code id="outDmKey" style="color:#fff;"></code></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CMS & TOKO -->
+      <section id="tab-cms" class="view-pane">
+        <div class="card-panel">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.sliders} Editor Langkah Panduan &amp; Media (Halaman Customer)</h2>
+          </div>
+          <form id="formCmsSettings">
+            <div class="form-row">
+              <div>
+                <label style="display:block;margin-bottom:6px;font-size:11.5px;color:var(--text-muted);">Judul Panduan:</label>
+                <input type="text" id="cmsTitle" class="inp-field">
+              </div>
+              <div>
+                <label style="display:block;margin-bottom:6px;font-size:11.5px;color:var(--text-muted);">Akun Bantuan Instagram:</label>
+                <input type="text" id="cmsIgHandle" class="inp-field" placeholder="@sanlab.studio">
+              </div>
+            </div>
+
+            <!-- STEP 1 & 2 -->
+            <div class="form-row">
+              <div>
+                <label style="display:block;margin-bottom:4px;font-size:11.5px;color:#60a5fa;font-weight:600;">Langkah 1 (Judul &amp; Keterangan):</label>
+                <input type="text" id="cmsStep1Title" class="inp-field" style="margin-bottom:6px;" placeholder="Judul Langkah 1">
+                <textarea id="cmsStep1Desc" class="inp-field" rows="2" placeholder="Deskripsi Langkah 1"></textarea>
+              </div>
+              <div>
+                <label style="display:block;margin-bottom:4px;font-size:11.5px;color:#60a5fa;font-weight:600;">Langkah 2 (Judul &amp; Keterangan):</label>
+                <input type="text" id="cmsStep2Title" class="inp-field" style="margin-bottom:6px;" placeholder="Judul Langkah 2">
+                <textarea id="cmsStep2Desc" class="inp-field" rows="2" placeholder="Deskripsi Langkah 2"></textarea>
+              </div>
+            </div>
+
+            <!-- STEP 3 & 4 -->
+            <div class="form-row">
+              <div>
+                <label style="display:block;margin-bottom:4px;font-size:11.5px;color:#60a5fa;font-weight:600;">Langkah 3 (Judul &amp; Keterangan):</label>
+                <input type="text" id="cmsStep3Title" class="inp-field" style="margin-bottom:6px;" placeholder="Judul Langkah 3">
+                <textarea id="cmsStep3Desc" class="inp-field" rows="2" placeholder="Deskripsi Langkah 3"></textarea>
+              </div>
+              <div>
+                <label style="display:block;margin-bottom:4px;font-size:11.5px;color:#60a5fa;font-weight:600;">Langkah 4 (Judul &amp; Keterangan):</label>
+                <input type="text" id="cmsStep4Title" class="inp-field" style="margin-bottom:6px;" placeholder="Judul Langkah 4">
+                <textarea id="cmsStep4Desc" class="inp-field" rows="2" placeholder="Deskripsi Langkah 4"></textarea>
+              </div>
+            </div>
+
+            <!-- MEDIA CONTROLS -->
+            <div class="form-row" style="margin-top:10px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                  <input type="checkbox" id="cmsShowVideo">
+                  <label for="cmsShowVideo" style="font-size:11.5px;font-weight:600;">Tampilkan Video Tutorial</label>
+                </div>
+                <input type="text" id="cmsVideoUrl" class="inp-field" placeholder="URL Video (YouTube link biasa otomatis dikonversi)">
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                  <input type="checkbox" id="cmsShowImage">
+                  <label for="cmsShowImage" style="font-size:11.5px;font-weight:600;">Tampilkan Gambar Panduan</label>
+                </div>
+                <input type="text" id="cmsImgUrl" class="inp-field" placeholder="URL Gambar Panduan">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top:12px;">${ICONS.check} <span>Simpan Pengaturan CMS</span></button>
+          </form>
+        </div>
+
+        <!-- STORES MANAGER -->
+        <div class="card-panel">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.shoppingBag} Daftar Tombol Toko (Marketplaces)</h2>
+          </div>
+          <form id="formAddStore" style="margin-bottom:18px;">
+            <div class="form-row">
+              <input type="text" id="storeName" class="inp-field" placeholder="Nama Toko (e.g. Lynk.id)" required>
+              <input type="url" id="storeUrl" class="inp-field" placeholder="URL Toko (https://...)" required>
+              <input type="text" id="storeBadge" class="inp-field" placeholder="Label Badge (e.g. Pembelian QRIS)">
+              <button type="submit" class="btn-primary">${ICONS.plus} <span>Tambah Toko</span></button>
+            </div>
+          </form>
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Toko</th>
+                <th>URL</th>
+                <th>Badge</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tblStores"><tr><td colspan="5" style="text-align:center;">Memuat toko...</td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- WEBHOOK SETUP GUIDE -->
+        <div class="card-panel">
+          <div class="card-head">
+            <h2 class="panel-title">${ICONS.code} Webhook Setup Guide</h2>
+          </div>
+          <p style="color:var(--text-muted);margin-bottom:12px;">
+            Pasang endpoint URL ini di dashboard marketplace Anda agar lisensi otomatis terdaftar saat ada transaksi baru:
+          </p>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:11px;color:var(--text-muted);">Gumroad Ping Webhook:</div>
+            <input type="text" class="inp-field" readonly value="${new URL(request.url).origin}/webhook/gumroad" style="font-family:var(--mono);">
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);">Mayar / Universal Marketplace Webhook:</div>
+            <input type="text" class="inp-field" readonly value="${new URL(request.url).origin}/webhook/marketplace" style="font-family:var(--mono);">
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- COMPREHENSIVE LICENSE DETAIL & EDIT MODAL -->
+  <div id="licenseModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalLicKey">Detail Lisensi</h3>
+        <button type="button" class="btn-close-modal" onclick="closeLicenseModal()">${ICONS.close}</button>
+      </div>
+      <form id="formEditLicense">
+        <input type="hidden" id="editLicId">
+        <div class="form-row">
+          <div>
+            <label style="display:block;margin-bottom:4px;font-size:11.5px;color:var(--text-muted);">Nama Pembeli:</label>
+            <input type="text" id="editCustName" class="inp-field" required>
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:4px;font-size:11.5px;color:var(--text-muted);">Email Pembeli:</label>
+            <input type="email" id="editCustEmail" class="inp-field">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label style="display:block;margin-bottom:4px;font-size:11.5px;color:var(--text-muted);">Asal Toko (Source):</label>
+            <select id="editSource" class="inp-field">
+              <option value="Gumroad">Gumroad</option>
+              <option value="Lynk.id">Lynk.id</option>
+              <option value="Mayar">Mayar</option>
+              <option value="Direct DM">Direct DM</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:4px;font-size:11.5px;color:var(--text-muted);">Maksimal Slot PC:</label>
+            <select id="editMaxDevices" class="inp-field">
+              <option value="1">1 PC</option>
+              <option value="2">2 PC (Default)</option>
+              <option value="3">3 PC</option>
+              <option value="5">5 PC</option>
+              <option value="999">Unlimited</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label style="display:block;margin-bottom:4px;font-size:11.5px;color:var(--text-muted);">Catatan / Order ID:</label>
+          <input type="text" id="editNotes" class="inp-field">
+        </div>
+        
+        <!-- BOUND DEVICES LIST WITH SINGLE UNBIND -->
+        <div style="margin-bottom:18px;">
+          <label style="display:block;margin-bottom:8px;font-size:12px;font-weight:600;">Daftar Perangkat Terikat (Bound Devices):</label>
+          <div id="modalDevicesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button type="button" class="btn-action danger" onclick="deleteModalLicense()">${ICONS.trash} Hapus Lisensi</button>
+          <button type="submit" class="btn-primary">${ICONS.check} Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    let globalData = {};
+    let lastNotifCount = 0;
+    let selectedLicIds = new Set();
+
+    // Navigation Tabs
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const panes = document.querySelectorAll('.view-pane');
+    const pageHeading = document.getElementById('pageHeading');
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navBtns.forEach(b => b.classList.remove('active'));
+        panes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const tabId = btn.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+        pageHeading.textContent = btn.querySelector('span').textContent;
+      });
+    });
+
+    // Notification dropdown
+    const btnToggleNotif = document.getElementById('btnToggleNotif');
+    const notifDropdown = document.getElementById('notifDropdown');
+    btnToggleNotif.addEventListener('click', () => {
+      notifDropdown.classList.toggle('show');
+    });
+
+    // Load Dashboard Data
+    async function loadDashboardData() {
+      try {
+        const res = await fetch('/api/admin/data');
+        if (!res.ok) return;
+        globalData = await res.json();
+        renderDashboard();
+      } catch (e) {
+        console.error('Fetch error:', e);
+      }
+    }
+
+    function renderDashboard() {
+      // Metrics
+      document.getElementById('mPageviews').textContent = globalData.metrics.pageviews || 0;
+      document.getElementById('mActiveLicenses').textContent = globalData.metrics.activeLicenses || 0;
+      document.getElementById('mBoundDevices').textContent = globalData.metrics.boundDevices || 0;
+      document.getElementById('mDeniedAttempts').textContent = globalData.metrics.deniedAttempts || 0;
+      document.getElementById('mBannedLicenses').textContent = globalData.metrics.bannedLicenses || 0;
+
+      // Notifications
+      const unread = globalData.notifications.filter(n => !n.is_read);
+      const badge = document.getElementById('notifBadge');
+      if (unread.length > 0) {
+        badge.style.display = 'block';
+        badge.textContent = unread.length;
+      } else {
+        badge.style.display = 'none';
+      }
+
+      if (unread.length > lastNotifCount && lastNotifCount !== 0) {
+        showToast(unread[0].title + ': ' + unread[0].message);
+      }
+      lastNotifCount = unread.length;
+
+      const nList = document.getElementById('notifList');
+      if (globalData.notifications.length === 0) {
+        nList.innerHTML = '<div style="padding:14px;text-align:center;color:var(--text-muted);">Tidak ada notifikasi</div>';
+      } else {
+        nList.innerHTML = globalData.notifications.map(n => \`
+          <div class="notif-item \${n.is_read ? '' : 'unread'}">
+            <div style="font-weight:600;color:#fff;">\${escapeHtml(n.title)}</div>
+            <div style="color:var(--text-muted);margin-top:2px;">\${escapeHtml(n.message)}</div>
+            <div class="notif-time">\${formatTime(n.created_at)}</div>
+          </div>
+        \`).join('');
+      }
+
+      // Traffic Logs Table
+      filterAndRenderLogs();
+
+      // Licenses Table
+      filterAndRenderLicenses();
+
+      // Stores Table
+      renderStoresTable(globalData.marketplaces || []);
+
+      // Structured CMS Settings
+      if (globalData.settings) {
+        const s = globalData.settings;
+        document.getElementById('cmsTitle').value = s.guide_title || '';
+        document.getElementById('cmsIgHandle').value = s.support_instagram_handle || '';
+        document.getElementById('cmsStep1Title').value = s.step_1_title || '';
+        document.getElementById('cmsStep1Desc').value = s.step_1_desc || '';
+        document.getElementById('cmsStep2Title').value = s.step_2_title || '';
+        document.getElementById('cmsStep2Desc').value = s.step_2_desc || '';
+        document.getElementById('cmsStep3Title').value = s.step_3_title || '';
+        document.getElementById('cmsStep3Desc').value = s.step_3_desc || '';
+        document.getElementById('cmsStep4Title').value = s.step_4_title || '';
+        document.getElementById('cmsStep4Desc').value = s.step_4_desc || '';
+        document.getElementById('cmsShowVideo').checked = s.show_guide_video === '1';
+        document.getElementById('cmsVideoUrl').value = s.guide_video_url || '';
+        document.getElementById('cmsShowImage').checked = s.show_guide_image === '1';
+        document.getElementById('cmsImgUrl').value = s.guide_image_url || '';
+      }
+    }
+
+    function filterAndRenderLogs() {
+      const actFilter = document.getElementById('filterLogAction').value;
+      let logs = globalData.logs || [];
+      if (actFilter !== 'ALL') {
+        logs = logs.filter(l => l.action === actFilter);
+      }
+      const tblLogs = document.getElementById('tblTrafficLogs');
+      if (logs.length === 0) {
+        tblLogs.innerHTML = '<tr><td colspan="6" style="text-align:center;">Belum ada log traffic</td></tr>';
+      } else {
+        tblLogs.innerHTML = logs.map(l => \`
+          <tr>
+            <td>\${formatTime(l.created_at)}</td>
+            <td><span class="badge source">\${escapeHtml(l.action)}</span></td>
+            <td><code>\${escapeHtml(l.license_key || '-')}</code></td>
+            <td><code>\${escapeHtml(l.machine_id || '-')}</code></td>
+            <td>\${escapeHtml(l.country || '')} (\${escapeHtml(l.ip_address || '-')})</td>
+            <td>\${escapeHtml(l.details || '-')}</td>
+          </tr>
+        \`).join('');
+      }
+    }
+
+    document.getElementById('filterLogAction').addEventListener('change', filterAndRenderLogs);
+
+    function filterAndRenderLicenses() {
+      const q = document.getElementById('inpSearchLicense').value.toLowerCase();
+      const statusFilter = document.getElementById('filterStatus').value;
+      const sourceFilter = document.getElementById('filterSource').value;
+
+      let list = globalData.licenses || [];
+      if (statusFilter !== 'ALL') {
+        list = list.filter(l => l.status === statusFilter);
+      }
+      if (sourceFilter !== 'ALL') {
+        list = list.filter(l => (l.source || '').toLowerCase() === sourceFilter.toLowerCase());
+      }
+      if (q) {
+        list = list.filter(l =>
+          (l.license_key && l.license_key.toLowerCase().includes(q)) ||
+          (l.customer_name && l.customer_name.toLowerCase().includes(q)) ||
+          (l.customer_email && l.customer_email.toLowerCase().includes(q))
+        );
+      }
+
+      const tbody = document.getElementById('tblLicenses');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Belum ada data lisensi</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(lic => \`
+        <tr>
+          <td><input type="checkbox" class="lic-chk" data-id="\${lic.id}" \${selectedLicIds.has(lic.id) ? 'checked' : ''} onchange="handleLicCheck(\${lic.id}, this.checked)"></td>
+          <td><strong>\${escapeHtml(lic.license_key)}</strong></td>
+          <td>\${escapeHtml(lic.customer_name || 'Pembeli')}<br><small style="color:var(--text-muted);">\${escapeHtml(lic.customer_email || '-')}</small></td>
+          <td><span class="badge source">\${escapeHtml(lic.source || 'Manual')}</span></td>
+          <td><span class="badge \${lic.status === 'ACTIVE' ? 'active' : 'banned'}">\${lic.status}</span></td>
+          <td>\${lic.devices_count || 0} / \${lic.max_devices}</td>
+          <td>\${formatTime(lic.created_at)}</td>
+          <td>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn-action" onclick="openLicenseModal(\${lic.id})">${ICONS.edit} Edit</button>
+              \${lic.status === 'ACTIVE'
+                ? \`<button type="button" class="btn-action danger" onclick="toggleBan('\${lic.id}', 'BAN')">${ICONS.ban} Ban</button>\`
+                : \`<button type="button" class="btn-action" onclick="toggleBan('\${lic.id}', 'UNBAN')">${ICONS.check} Unban</button>\`
+              }
+              <button type="button" class="btn-action danger" onclick="deleteLicenseSingle('\${lic.id}')">${ICONS.trash}</button>
+            </div>
+          </td>
+        </tr>
+      \`).join('');
+    }
+
+    document.getElementById('inpSearchLicense').addEventListener('input', filterAndRenderLicenses);
+    document.getElementById('filterStatus').addEventListener('change', filterAndRenderLicenses);
+    document.getElementById('filterSource').addEventListener('change', filterAndRenderLicenses);
+
+    function handleLicCheck(id, checked) {
+      if (checked) selectedLicIds.add(id);
+      else selectedLicIds.delete(id);
+      updateBulkBar();
+    }
+
+    document.getElementById('chkSelectAll').addEventListener('change', (e) => {
+      const checked = e.target.checked;
+      const chks = document.querySelectorAll('.lic-chk');
+      chks.forEach(c => {
+        c.checked = checked;
+        const id = parseInt(c.getAttribute('data-id'), 10);
+        if (checked) selectedLicIds.add(id);
+        else selectedLicIds.delete(id);
+      });
+      updateBulkBar();
+    });
+
+    function updateBulkBar() {
+      const bar = document.getElementById('bulkActionBar');
+      const countLabel = document.getElementById('bulkCountLabel');
+      if (selectedLicIds.size > 0) {
+        bar.style.display = 'flex';
+        countLabel.textContent = \`\${selectedLicIds.size} lisensi dipilih\`;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    // Modal Details & Edit
+    function openLicenseModal(licenseId) {
+      const lic = (globalData.licenses || []).find(l => l.id === licenseId);
+      if (!lic) return;
+
+      document.getElementById('editLicId').value = lic.id;
+      document.getElementById('modalLicKey').textContent = 'Detail Lisensi: ' + lic.license_key;
+      document.getElementById('editCustName').value = lic.customer_name || '';
+      document.getElementById('editCustEmail').value = lic.customer_email || '';
+      document.getElementById('editSource').value = lic.source || 'Manual';
+      document.getElementById('editMaxDevices').value = String(lic.max_devices || 2);
+      document.getElementById('editNotes').value = lic.notes || '';
+
+      // Render Bound Devices with Individual Unbind
+      const devList = document.getElementById('modalDevicesList');
+      const devices = (globalData.activations || []).filter(a => a.license_id === lic.id);
+      if (devices.length === 0) {
+        devList.innerHTML = '<div style="font-size:11.5px;color:var(--text-muted);padding:8px;background:rgba(255,255,255,0.02);border-radius:6px;">Belum ada perangkat yang terikat.</div>';
+      } else {
+        devList.innerHTML = devices.map(d => \`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#06090e;border:1px solid var(--input-border);border-radius:6px;">
+            <div>
+              <div style="font-family:var(--mono);font-size:12px;color:#38bdf8;font-weight:600;">\${escapeHtml(d.machine_id)}</div>
+              <div style="font-size:11px;color:var(--text-muted);">Unlock: <code>\${escapeHtml(d.unlock_code)}</code> • \${formatTime(d.created_at)}</div>
+            </div>
+            <button type="button" class="btn-action danger" onclick="unbindSingleDevice(\${d.id})">${ICONS.trash} Lepas PC</button>
+          </div>
+        \`).join('');
+      }
+
+      document.getElementById('licenseModal').classList.add('show');
+    }
+
+    function closeLicenseModal() {
+      document.getElementById('licenseModal').classList.remove('show');
+    }
+
+    // Save Edited License
+    document.getElementById('formEditLicense').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editLicId').value;
+      await postAdminAction({
+        type: 'UPDATE_LICENSE',
+        licenseId: id,
+        customer_name: document.getElementById('editCustName').value.trim(),
+        customer_email: document.getElementById('editCustEmail').value.trim(),
+        source: document.getElementById('editSource').value,
+        max_devices: parseInt(document.getElementById('editMaxDevices').value, 10),
+        notes: document.getElementById('editNotes').value.trim()
+      });
+      closeLicenseModal();
+      loadDashboardData();
+    });
+
+    async function unbindSingleDevice(activationId) {
+      if (!confirm('Yakin ingin melepas perangkat ini dari lisensi?')) return;
+      await postAdminAction({ type: 'UNBIND_DEVICE', activationId });
+      loadDashboardData();
+      closeLicenseModal();
+    }
+
+    async function deleteModalLicense() {
+      const id = document.getElementById('editLicId').value;
+      if (!confirm('Hapus permanen lisensi ini dari database?')) return;
+      await postAdminAction({ type: 'DELETE_LICENSE', licenseId: id });
+      closeLicenseModal();
+      loadDashboardData();
+    }
+
+    async function deleteLicenseSingle(id) {
+      if (!confirm('Hapus permanen lisensi ini dari database?')) return;
+      await postAdminAction({ type: 'DELETE_LICENSE', licenseId: id });
+      loadDashboardData();
+    }
+
+    async function bulkDeleteSelected() {
+      if (!confirm(\`Hapus permanen \${selectedLicIds.size} lisensi terpilih?\`)) return;
+      await postAdminAction({ type: 'BULK_DELETE_LICENSES', licenseIds: Array.from(selectedLicIds) });
+      selectedLicIds.clear();
+      updateBulkBar();
+      loadDashboardData();
+    }
+
+    async function bulkBanSelected() {
+      if (!confirm(\`Blokir (Ban) \${selectedLicIds.size} lisensi terpilih?\`)) return;
+      await postAdminAction({ type: 'BULK_BAN_LICENSES', licenseIds: Array.from(selectedLicIds) });
+      selectedLicIds.clear();
+      updateBulkBar();
+      loadDashboardData();
+    }
+
+    async function toggleBan(licenseId, action) {
+      if (!confirm(\`Yakin ingin \${action} lisensi ini?\`)) return;
+      await postAdminAction({ type: 'TOGGLE_BAN', licenseId, action });
+      loadDashboardData();
+    }
+
+    // Copy / Export Utilities
+    function copyVisibleKeys() {
+      const keys = (globalData.licenses || []).map(l => l.license_key).filter(Boolean);
+      if (keys.length === 0) return alert('Tidak ada lisensi.');
+      navigator.clipboard.writeText(keys.join('\\n'));
+      alert(\`\${keys.length} License Key berhasil disalin ke clipboard!\`);
+    }
+
+    function exportCsv() {
+      const list = globalData.licenses || [];
+      if (list.length === 0) return alert('Tidak ada data lisensi.');
+      let csv = 'ID,License Key,Order ID,Customer Name,Email,Source,Status,Max Devices,Created At\\n';
+      list.forEach(l => {
+        csv += \`"\${l.id}","\${l.license_key}","\${l.order_id || ''}","\${(l.customer_name||'').replace(/"/g, '""')}","\${l.customer_email||''}","\${l.source||''}","\${l.status}","\${l.max_devices}","\${l.created_at}"\\n\`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = \`santype_licenses_\${Date.now()}.csv\`;
+      a.click();
+    }
+
+    // Stores Table & Actions
+    function renderStoresTable(stores) {
+      const tbody = document.getElementById('tblStores');
+      if (stores.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada toko</td></tr>';
+        return;
+      }
+      tbody.innerHTML = stores.map(s => \`
+        <tr>
+          <td><strong>\${escapeHtml(s.name)}</strong></td>
+          <td><a href="\${escapeHtml(s.url)}" target="_blank" style="color:var(--accent);">\${escapeHtml(s.url)}</a></td>
+          <td>\${escapeHtml(s.badge || '')}</td>
+          <td><span class="badge \${s.is_active ? 'active' : 'banned'}">\${s.is_active ? 'Aktif' : 'Nonaktif'}</span></td>
+          <td>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn-action" onclick="toggleStore('\${s.id}')">\${s.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+              <button type="button" class="btn-action danger" onclick="deleteStore('\${s.id}')">${ICONS.trash}</button>
+            </div>
+          </td>
+        </tr>
+      \`).join('');
+    }
+
+    async function toggleStore(storeId) {
+      await postAdminAction({ type: 'TOGGLE_STORE', storeId });
+      loadDashboardData();
+    }
+
+    async function deleteStore(storeId) {
+      if (!confirm('Hapus toko ini?')) return;
+      await postAdminAction({ type: 'DELETE_STORE', storeId });
+      loadDashboardData();
+    }
+
+    // Clear Logs & Notifs
+    async function clearLogsPrompt() {
+      if (!confirm('Bersihkan seluruh riwayat Traffic Log? Tindakan ini tidak dapat dibatalkan.')) return;
+      await postAdminAction({ type: 'CLEAR_LOGS' });
+      alert('Traffic Log berhasil dibersihkan.');
+      loadDashboardData();
+    }
+
+    document.getElementById('btnClearNotifs').addEventListener('click', async () => {
+      if (!confirm('Hapus seluruh notifikasi?')) return;
+      await postAdminAction({ type: 'CLEAR_NOTIFICATIONS' });
+      loadDashboardData();
+    });
+
+    document.getElementById('btnMarkAllRead').addEventListener('click', async () => {
+      await postAdminAction({ type: 'MARK_NOTIF_READ' });
+      loadDashboardData();
+    });
+
+    // Forms
+    document.getElementById('formCreateLicense').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const customer_name = document.getElementById('inpCustName').value.trim();
+      const customer_email = document.getElementById('inpCustEmail').value.trim();
+      const source = document.getElementById('inpSource').value;
+      const count = parseInt(document.getElementById('inpBatchCount').value, 10);
+
+      const res = await postAdminAction({
+        type: 'CREATE_LICENSE',
+        customer_name,
+        customer_email,
+        source,
+        count
+      });
+
+      if (res && res.keys) {
+        document.getElementById('batchResult').style.display = 'block';
+        document.getElementById('batchKeysArea').value = res.keys.join('\\n');
+        alert(\`Berhasil membuat \${res.keys.length} lisensi!\`);
+      }
+      loadDashboardData();
+    });
+
+    function copyBatchKeys() {
+      const area = document.getElementById('batchKeysArea');
+      area.select();
+      navigator.clipboard.writeText(area.value);
+      alert('Batch Keys berhasil disalin!');
+    }
+
+    document.getElementById('formDmKeygen').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const hwid = document.getElementById('inpDmHwid').value.trim();
+      const note = document.getElementById('inpDmNote').value.trim();
+
+      const res = await postAdminAction({ type: 'MANUAL_DM_KEYGEN', hwid, note });
+      if (res && res.unlock_code) {
+        document.getElementById('dmKeygenResult').style.display = 'block';
+        document.getElementById('outDmCode').value = res.unlock_code;
+        document.getElementById('outDmKey').textContent = res.license_key;
+      }
+      loadDashboardData();
+    });
+
+    function copyDmCode() {
+      const code = document.getElementById('outDmCode');
+      code.select();
+      navigator.clipboard.writeText(code.value);
+      alert('Unlock Code berhasil disalin!');
+    }
+
+    document.getElementById('formCmsSettings').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await postAdminAction({
+        type: 'SAVE_CMS',
+        settings: {
+          guide_title: document.getElementById('cmsTitle').value,
+          support_instagram_handle: document.getElementById('cmsIgHandle').value,
+          step_1_title: document.getElementById('cmsStep1Title').value,
+          step_1_desc: document.getElementById('cmsStep1Desc').value,
+          step_2_title: document.getElementById('cmsStep2Title').value,
+          step_2_desc: document.getElementById('cmsStep2Desc').value,
+          step_3_title: document.getElementById('cmsStep3Title').value,
+          step_3_desc: document.getElementById('cmsStep3Desc').value,
+          step_4_title: document.getElementById('cmsStep4Title').value,
+          step_4_desc: document.getElementById('cmsStep4Desc').value,
+          show_guide_video: document.getElementById('cmsShowVideo').checked ? '1' : '0',
+          guide_video_url: document.getElementById('cmsVideoUrl').value,
+          show_guide_image: document.getElementById('cmsShowImage').checked ? '1' : '0',
+          guide_image_url: document.getElementById('cmsImgUrl').value
+        }
+      });
+      alert('Pengaturan CMS berhasil disimpan!');
+      loadDashboardData();
+    });
+
+    document.getElementById('formAddStore').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await postAdminAction({
+        type: 'ADD_STORE',
+        name: document.getElementById('storeName').value.trim(),
+        url: document.getElementById('storeUrl').value.trim(),
+        badge: document.getElementById('storeBadge').value.trim()
+      });
+      document.getElementById('storeName').value = '';
+      document.getElementById('storeUrl').value = '';
+      document.getElementById('storeBadge').value = '';
+      loadDashboardData();
+    });
+
+    async function postAdminAction(payload) {
+      try {
+        const res = await fetch('/api/admin/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (e) {
+        console.error('Action error:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-alert';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+
+    function formatTime(str) {
+      if (!str) return '-';
+      const d = new Date(str);
+      return d.toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    loadDashboardData();
+    setInterval(loadDashboardData, 15000);
+  </script>
+</body>
+</html>`;
+
+  return htmlResponse(html);
+}
+
+// ====================================================================
+// SECTION F: ADMIN API BACKEND (/api/admin/data & /api/admin/action)
+// ====================================================================
+async function handleAdminGetData(request, env) {
+  const db = env.sanlab_licenses_db;
+  if (!db) return jsonResponse({ error: 'DB unavailable' }, 500);
+
+  const pageviews = (await db.prepare("SELECT COUNT(*) as c FROM traffic_logs WHERE action = 'PAGE_VIEW'").first())?.c || 0;
+  const activeLicenses = (await db.prepare("SELECT COUNT(*) as c FROM licenses WHERE status = 'ACTIVE'").first())?.c || 0;
+  const boundDevices = (await db.prepare("SELECT COUNT(*) as c FROM activations").first())?.c || 0;
+  const deniedAttempts = (await db.prepare("SELECT COUNT(*) as c FROM traffic_logs WHERE action IN ('OVER_LIMIT_DENIED', 'KILL_SWITCH_TRIGGERED')").first())?.c || 0;
+  const bannedLicenses = (await db.prepare("SELECT COUNT(*) as c FROM licenses WHERE status = 'BANNED'").first())?.c || 0;
+
+  const { results: notifications } = await db.prepare("SELECT * FROM notifications ORDER BY id DESC LIMIT 50").all();
+  const { results: logs } = await db.prepare("SELECT * FROM traffic_logs ORDER BY id DESC LIMIT 80").all();
+  const { results: activations } = await db.prepare("SELECT * FROM activations ORDER BY id DESC").all();
+
+  const { results: licenses } = await db.prepare(`
+    SELECT l.*, COUNT(a.id) as devices_count
+    FROM licenses l
+    LEFT JOIN activations a ON l.id = a.license_id
+    GROUP BY l.id
+    ORDER BY l.id DESC LIMIT 200
+  `).all();
+
+  const { results: marketplaces } = await db.prepare("SELECT * FROM marketplaces ORDER BY sort_order ASC, id ASC").all();
+
+  const { results: sRows } = await db.prepare("SELECT key, value FROM site_settings").all();
+  const settings = {};
+  if (sRows) {
+    for (const r of sRows) settings[r.key] = r.value;
+  }
+
+  return jsonResponse({
+    metrics: { pageviews, activeLicenses, boundDevices, deniedAttempts, bannedLicenses },
+    notifications: notifications || [],
+    logs: logs || [],
+    licenses: licenses || [],
+    activations: activations || [],
+    marketplaces: marketplaces || [],
+    settings
+  });
+}
+
+async function handleAdminAction(request, env) {
+  const db = env.sanlab_licenses_db;
+  if (!db) return jsonResponse({ error: 'DB unavailable' }, 500);
+
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ error: 'Invalid payload' }, 400); }
+
+  const type = body.type;
+
+  // TOGGLE BAN
+  if (type === 'TOGGLE_BAN') {
+    const status = body.action === 'BAN' ? 'BANNED' : 'ACTIVE';
+    await db.prepare('UPDATE licenses SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
+      .bind(status, body.licenseId).run();
+    return jsonResponse({ success: true, status });
+  }
+
+  // BULK BAN
+  if (type === 'BULK_BAN_LICENSES') {
+    const ids = body.licenseIds || [];
+    for (const id of ids) {
+      await db.prepare("UPDATE licenses SET status = 'BANNED', updated_at = CURRENT_TIMESTAMP WHERE id = ?").bind(id).run();
+    }
+    return jsonResponse({ success: true });
+  }
+
+  // UPDATE LICENSE DETAILS
+  if (type === 'UPDATE_LICENSE') {
+    await db.prepare(`
+      UPDATE licenses SET
+        customer_name = ?,
+        customer_email = ?,
+        source = ?,
+        max_devices = ?,
+        notes = ?,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+    `).bind(
+      body.customer_name || 'Customer',
+      body.customer_email || '',
+      body.source || 'Manual',
+      parseInt(body.max_devices, 10) || 2,
+      body.notes || '',
+      body.licenseId
+    ).run();
+    return jsonResponse({ success: true });
+  }
+
+  // DELETE SINGLE LICENSE
+  if (type === 'DELETE_LICENSE') {
+    await db.prepare('DELETE FROM activations WHERE license_id = ?').bind(body.licenseId).run();
+    await db.prepare('DELETE FROM licenses WHERE id = ?').bind(body.licenseId).run();
+    return jsonResponse({ success: true });
+  }
+
+  // BULK DELETE LICENSES
+  if (type === 'BULK_DELETE_LICENSES') {
+    const ids = body.licenseIds || [];
+    for (const id of ids) {
+      await db.prepare('DELETE FROM activations WHERE license_id = ?').bind(id).run();
+      await db.prepare('DELETE FROM licenses WHERE id = ?').bind(id).run();
+    }
+    return jsonResponse({ success: true });
+  }
+
+  // UNBIND SINGLE DEVICE (INDIVIDUAL PC UNBIND)
+  if (type === 'UNBIND_DEVICE') {
+    await db.prepare('DELETE FROM activations WHERE id = ?').bind(body.activationId).run();
+    return jsonResponse({ success: true });
+  }
+
+  // RESET ALL SLOTS FOR A LICENSE
+  if (type === 'RESET_SLOTS') {
+    await db.prepare('DELETE FROM activations WHERE license_id = ?').bind(body.licenseId).run();
+    return jsonResponse({ success: true });
+  }
+
+  // CLEAR LOGS
+  if (type === 'CLEAR_LOGS') {
+    await db.prepare('DELETE FROM traffic_logs').run();
+    return jsonResponse({ success: true });
+  }
+
+  // CLEAR NOTIFICATIONS
+  if (type === 'CLEAR_NOTIFICATIONS') {
+    await db.prepare('DELETE FROM notifications').run();
+    return jsonResponse({ success: true });
+  }
+
+  // MARK NOTIF READ
+  if (type === 'MARK_NOTIF_READ') {
+    await db.prepare('UPDATE notifications SET is_read = 1 WHERE is_read = 0').run();
+    return jsonResponse({ success: true });
+  }
+
+  // CREATE SINGLE OR BATCH LICENSE
+  if (type === 'CREATE_LICENSE') {
+    const count = Math.min(Math.max(parseInt(body.count, 10) || 1, 1), 100);
+    const source = body.source || 'Manual';
+    const name = body.customer_name || 'Voucher Stok';
+    const email = body.customer_email || '';
+    const prefix = source.toLowerCase().includes('lynk') ? 'SAN-LYNK' : 'SAN';
+
+    const generatedKeys = [];
+    for (let i = 0; i < count; i++) {
+      const key = generateLicenseKey(prefix);
+      generatedKeys.push(key);
+      await db.prepare(`
+        INSERT INTO licenses (license_key, customer_name, customer_email, source, status, max_devices)
+        VALUES (?, ?, ?, ?, 'ACTIVE', 2)
+      `).bind(key, name, email, source).run();
+    }
+    return jsonResponse({ success: true, keys: generatedKeys });
+  }
+
+  // MANUAL DM KEYGEN
+  if (type === 'MANUAL_DM_KEYGEN') {
+    const rawHwid = String(body.hwid || '').trim().toUpperCase();
+    const note = String(body.note || 'Direct DM Customer').trim();
+    if (!rawHwid) return jsonResponse({ error: 'HWID is required' }, 400);
+
+    const unlockCode = await generateUnlockCode(rawHwid, env.HMAC_SECRET);
+    const dmKey = generateLicenseKey('SAN-DM');
+
+    const ins = await db.prepare(`
+      INSERT INTO licenses (license_key, customer_name, source, status, max_devices, notes)
+      VALUES (?, ?, 'Direct DM', 'ACTIVE', 2, ?)
+    `).bind(dmKey, note, `Manual DM Unlock generated for ${rawHwid}`).run();
+
+    await db.prepare(`
+      INSERT INTO activations (license_id, machine_id, device_label, unlock_code)
+      VALUES (?, ?, 'DM Workstation', ?)
+    `).bind(ins.meta.last_row_id, rawHwid, unlockCode).run();
+
+    await db.prepare('INSERT INTO traffic_logs (action, license_key, machine_id, details) VALUES (?, ?, ?, ?)')
+      .bind('ACTIVATE_OK', dmKey, rawHwid, `Manual DM keygen: ${note}`)
+      .run().catch(() => {});
+
+    return jsonResponse({ success: true, unlock_code: unlockCode, license_key: dmKey });
+  }
+
+  // SAVE CMS SETTINGS
+  if (type === 'SAVE_CMS') {
+    const s = body.settings || {};
+    for (const [key, val] of Object.entries(s)) {
+      await db.prepare('INSERT INTO site_settings (key, value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = CURRENT_TIMESTAMP')
+        .bind(key, String(val)).run();
+    }
+    return jsonResponse({ success: true });
+  }
+
+  // ADD STORE
+  if (type === 'ADD_STORE') {
+    await db.prepare('INSERT INTO marketplaces (name, url, badge) VALUES (?, ?, ?)')
+      .bind(body.name, body.url, body.badge || 'Official Store').run();
+    return jsonResponse({ success: true });
+  }
+
+  // TOGGLE STORE
+  if (type === 'TOGGLE_STORE') {
+    await db.prepare('UPDATE marketplaces SET is_active = CASE WHEN is_active = 1 THEN 0 ELSE 1 END WHERE id = ?')
+      .bind(body.storeId).run();
+    return jsonResponse({ success: true });
+  }
+
+  // DELETE STORE
+  if (type === 'DELETE_STORE') {
+    await db.prepare('DELETE FROM marketplaces WHERE id = ?').bind(body.storeId).run();
+    return jsonResponse({ success: true });
+  }
+
+  return jsonResponse({ error: 'Unknown action' }, 400);
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}

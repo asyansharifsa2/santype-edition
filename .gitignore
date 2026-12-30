@@ -1,0 +1,24 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+*.zip
+*.log
+
+# Heavy Offline AI Models & Binaries (>100MB GitHub Limit — store in GitHub Releases)
+models/
+bin/
+
+# Secrets, Licenses & Local Debug
+*.lic
+.debug
+.env
+.dev.vars
+tools/sanlab-license-worker/.wrangler/
+tools/sanlab-license-worker/node_modules/
+tools/sanlab-license-worker/.dev.vars
+
+# Temporary Test Artifacts & OS Files
+test-ss.png
+test-zoom-test.png
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "santype-license-admin",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker License Engine & Admin Web Dashboard for SANTYPE & SANSHAPE",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test-worker.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create sanlab_licenses_db",
+    "db:migrate:local": "wrangler d1 execute sanlab_licenses_db --local --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute sanlab_licenses_db --remote --file=./schema.sql"
+  },
+  "keywords": [
+    "cloudflare-worker",
+    "license-engine",
+    "santype",
+    "d1-database",
+    "ecdsa",
+    "after-effects"
+  ],
+  "author": "Sanlab Systems",
+  "license": "UNLICENSED"
+}

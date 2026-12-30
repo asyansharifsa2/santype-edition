@@ -1,0 +1,56 @@
+mindmap
+  root((SANTYPE EDITION v1.1.2\nAEFT + PPRO CEP))
+    Typography & Text Tools
+      Create Text & Text Editor
+      Typography Cleaner
+      Batch Text Replacer (Regex)
+      Split Text (Char / Word / Line)
+      Text to Shapes + Trim Paths
+      Text on Path + Trim Paths
+      Text Sequence Builder
+      Style Transfer
+      Box & Outline (Stylize / sourceRectAtTime)
+      Word Styler (Range Selector)
+      Auto Fit Typography (2-Pass)
+    Animation & Motion Tools
+      Intro Animator (Multi-Rule / TACore)
+      Outro Animator (Out-Point Anchored)
+      Advanced Animation (Cascade, Wave, Glitch, Scramble, Typewriter)
+      Transitions, Easing & Expressions (motionToolsUI.js)
+        16 Layer Transitions (Blur In, Flip In, Wipe, Hover Lift, etc.)
+        Keyframe Easing Curves
+        No-Code Expressions (Wiggle, Loop Out, Bounce, Counter)
+    Creative Motion & Studios
+      Handwriting Animation (handwritingEngine.js)
+        Zhang-Suen Thinning + RDP + Catmull-Rom
+      Hover Reactive Text (hoverTextEngine.js + hoverProps.js)
+        Per-Char & Per-Word Proximity + Make Room
+      Text Morphing (textMorphEngine.js)
+        De Casteljau Subdivision + Cyclic Shift
+      Text Selection & Typing Studio (typingEngine.js)
+      Chat Bubble Animator (chatBubbleEngine.js)
+      Extrusion FX Studio (extrusionEngine.js)
+    Subtitles & Offline AI
+      Offline Speech-to-Text (speechToText.js)
+        Local whisper.cpp + FFmpeg 16kHz WAV + Silero VAD
+        Cue Editor + Word Drag & Drop (moveWordBetweenCues)
+        Word Timing Calibration (Offset ms)
+      SRT Subtitle Generator
+      Caption Animator / Karaoke (Pop, Pill Box, Markers)
+    Host & Dual-Engine Core
+      host/animcore.js (TACore Pure Math)
+      host/host.jsx (ExtendScript ES3 + Atomic Undo)
+      host/json2.js (ES3 JSON Polyfill)
+      js/preview.js (TAPreview 60FPS Sandbox)
+      js/bridge.js (Promise EvalScript RPC)
+      js/ui.js (TAKit Component Library)
+    Security & Gumroad Packaging
+      js/licenseGuard.js (ECDSA .lic + HWID + Cloudflare Worker)
+      js/integrity.js (SHA-256 Runtime Manifest)
+      scripts/harden-release.cjs (High-Sec Obfuscator)
+      Split Builds: AEFT + PPRO + Core ZIPs + Shared AI ZIP
+    Multi-AI & Quality Gates
+      AGENTS.md + CLAUDE.md + GEMINI.md + CODEX_CONTEXT.md
+      docs/AI_SESSION_LOG.md + docs/ARCHITECTURE.md + docs/CHANGELOG.md
+      tests/regression.cjs (49 Automated Tests)
+      scripts/audit_es3_reserved.js (0 ES3 Violations)

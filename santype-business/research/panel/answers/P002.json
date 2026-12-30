@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The promise that SANTYPE outputs 100% native After Effects expressions and shape layers directly addresses my biggest fear around 48-hour agency client handoffs. However, I never buy an AE tool on Gumroad without downloading a sample .aep file or watching an unedited walkthrough to verify the expression rig won't throw missing-controller errors on a client's machine.",
+  "objection": "Saying '100% native After Effects expressions' in a pitch is great, but I need to inspect a real generated .aep file to verify expression cleanliness, universalized property names across languages, and comp evaluation speed.",
+  "would_change_my_mind": "Provide a free downloadable sample .aep containing one animation from each module (kinetic type, Zhang-Suen handwriting, hover text, dynamic box) so I can test opening it on a clean client system.",
+  "price_too_cheap": 25,
+  "price_cheap": 39,
+  "price_expensive": 69,
+  "price_too_expensive": 99
+}

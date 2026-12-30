@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <!-- Background: Luxury Dark Graphite with Soft Center Falloff -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#14171f"/>
+      <stop offset="50%" stop-color="#0c0e12"/>
+      <stop offset="100%" stop-color="#060709"/>
+    </radialGradient>
+
+    <!-- Ambient Center Light (Gentle, elegant focus) -->
+    <radialGradient id="softAmbient" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Monogram: Satin Metallic Gradient -->
+    <linearGradient id="satinS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f1f5f9"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    <!-- Premium Drop Shadow for Depth -->
+    <filter id="cinematicShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="36" flood-color="#000000" flood-opacity="0.85"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- 1. Pure Dark Background -->
+  <rect width="1080" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- 2. Soft Ambient Vignette Glow Behind Center -->
+  <circle cx="540" cy="540" r="460" fill="url(#softAmbient)"/>
+
+  <!-- 3. Master Iconic "S" Monogram (Clean, Bold, Perfectly Centered, NO DOT) -->
+  <!-- Transformed from 32x32: center at (16,16), scaled 27x to center (540, 540) -->
+  <g transform="translate(540, 540) scale(27) translate(-16, -16)" filter="url(#cinematicShadow)">
+    
+    <!-- Base Solid Geometric S -->
+    <path d="M23.5 6.5H11.2C8.6 6.5 6.5 8.5 6.5 11.1C6.5 13.5 8.2 15.3 10.7 15.8L19.8 17.6C20.5 17.7 21 18.3 21 19C21 19.8 20.4 20.4 19.5 20.4H8.5V25.5H20.8C23.4 25.5 25.5 23.5 25.5 20.9C25.5 18.5 23.8 16.7 21.3 16.2L12.2 14.4C11.5 14.3 11 13.7 11 13C11 12.2 11.6 11.6 12.5 11.6H23.5V6.5Z" 
+          fill="url(#satinS)"/>
+
+    <!-- Subtle Top Rim Highlight for Premium Precision Feel -->
+    <path d="M11.2 6.5H23.5" stroke="#ffffff" stroke-width="0.5" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+</svg>

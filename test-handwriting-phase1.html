@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SANTYPE EDITION — Handwriting Engine Phase 1 Testbench</title>
+  <style>
+    :root {
+      --bg: #101112;
+      --card: #16181b;
+      --elevated: #1d2025;
+      --border: #2b2f36;
+      --text: #f0f2f5;
+      --muted: #9aa1ac;
+      --accent: #3b82f6;
+      --success: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    h1, h2, h3 { margin: 0; font-weight: 600; }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"], select, input[type="range"] {
+      width: 100%;
+      background: var(--elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery-item {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .gallery-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      background: #0b0c0e;
+      border: 1px solid #252930;
+      border-radius: 6px;
+      display: block;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .stat-pill {
+      background: #121417;
+      border: 1px solid #262a32;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .timing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+    .timing-table th, .timing-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+    }
+    .warn-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div>
+      <h1>SANTYPE EDITION — Handwriting Centerline Engine (Fase 1)</h1>
+      <div style="color:var(--muted);margin-top:3px;">
+        Zhang-Suen Skeletonization &rarr; Corner Cleanup &amp; Spur Pruning &rarr; RDP + Catmull-Rom Bezier &rarr; Per-Glyph Ordering &amp; Constant-Speed Timing
+      </div>
+    </div>
+    <span class="badge" id="statusBadge">FASE 1 READY</span>
+  </div>
+
+  <!-- SECTION 1: MULTI-FONT SKELETON COMPARISON (SANS, SERIF, SCRIPT) -->
+  <div class="card" id="galleryCard">
+    <div class="card-header">
+      <h2>1. Perbandingan Skeleton Multi-Font (Sans-Serif, Serif, Script)</h2>
+      <span style="color:var(--muted);font-size:12px;">Garis warna = urutan stroke (#1, #2, ...) &bull; Panah = arah tulis pena &bull; Titik merah = vertex Bezier</span>
+    </div>
+    <div class="gallery-grid" id="multiFontGallery"></div>
+  </div>
+
+  <!-- SECTION 2: INTERACTIVE CONTROLS & LIVE ANIMATED PREVIEW -->
+  <div class="card">
+    <div class="card-header">
+      <h2>2. Interactive Pipeline Inspector &amp; Write-On Preview</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btnReplayAnim">&#9654; Replay Write-On</button>
+        <button class="btn secondary" id="btnToggleMode">Mode: Matte on Text</button>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div>
+        <label for="inpText">Teks Uji (termasuk huruf loop &amp; titik i/j)</label>
+        <input type="text" id="inpText" value="SANTYPE iji">
+      </div>
+      <div>
+        <label for="selFont">Font (Prioritas Handwriting / Script + Sans/Serif)</label>
+        <select id="selFont">
+          <option value="SegoeScript" selected>Handwriting: Segoe Script</option>
+          <option value="InkFree">Handwriting: Ink Free (Monoline Pen)</option>
+          <option value="BrushScriptMT">Handwriting: Brush Script MT (Connected Brush)</option>
+          <option value="LucidaHandwriting-Italic">Handwriting: Lucida Handwriting (Cursive)</option>
+          <option value="BradleyHandITC">Handwriting: Bradley Hand ITC</option>
+          <option value="ScriptMTBold">Handwriting: Script MT Bold (Calligraphy)</option>
+          <option value="MVBoli">Handwriting: MV Boli (Marker)</option>
+          <option value="ArialMT">Sans: Arial (PostScript: ArialMT)</option>
+          <option value="Georgia">Serif: Georgia</option>
+          <option value="NonExistentFont-Bold">Test Fallback: NonExistentFont-Bold</option>
+        </select>
+      </div>
+      <div>
+        <label for="rngSize">Ukuran Raster: <span id="lblSize">340</span> px</label>
+        <input type="range" id="rngSize" min="300" max="400" step="10" value="340">
+      </div>
+      <div>
+        <label for="rngEps">Smoothing (RDP &epsilon;): <span id="lblEps">2.2</span> px</label>
+        <input type="range" id="rngEps" min="0.8" max="6.0" step="0.2" value="2.2">
+      </div>
+      <div>
+        <label for="rngDur">Total Durasi: <span id="lblDur">2.4</span> s</label>
+        <input type="range" id="rngDur" min="0.5" max="6.0" step="0.1" value="2.4">
+      </div>
+      <div>
+        <label for="rngLift">Pen-Lift Pause: <span id="lblLift">12</span>%</label>
+        <input type="range" id="rngLift" min="0" max="30" step="1" value="12">
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;padding-bottom:6px;">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--text);">
+          <input type="checkbox" id="chkConnected"> Connected (Script Bridge)
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--text);">
+          <input type="checkbox" id="chkDeferDots" checked> Titik i/j Terakhir
+        </label>
+      </div>
+    </div>
+
+    <div class="warn-box" id="fontWarnBox"></div>
+
+    <div class="stage-grid" style="margin-top:14px;">
+      <div>
+        <label>Stage A: Raster Alpha + Tight Ink BBox + Zhang-Suen Raw vs Pruned Centerline</label>
+        <canvas id="cvStageSkeleton" width="760" height="250"></canvas>
+      </div>
+      <div>
+        <label>Stage B: Live Write-On Animation Preview (Identical Timing: assignTiming)</label>
+        <canvas id="cvStageAnim" width="760" height="250"></canvas>
+      </div>
+    </div>
+
+    <div class="stats-row" id="inspectorStats"></div>
+  </div>
+
+  <script src="js/handwritingEngine.js"></script>
+  <script>
+    (function () {
+      const E = window.SANT_HandwritingEngine;
+      const PALETTE = [
+        '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6',
+        '#06b6d4', '#f97316', '#84cc16', '#e11d48', '#14b8a6'
+      ];
+
+      function drawSkeletonCard(canvas, plan) {
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#0b0c0e';
+        ctx.fillRect(0, 0, W, H);
+
+        if (!plan || !plan.ok || plan.bbox.empty) {
+          ctx.fillStyle = '#f87171';
+          ctx.font = '14px sans-serif';
+          ctx.fillText(plan ? plan.warning : 'Empty plan', 20, H / 2);
+          return;
+        }
+
+        const bb = plan.bbox;
+        const pad = 26;
+        const scale = Math.min((W - pad * 2) / Math.max(1, bb.width), (H - pad * 2) / Math.max(1, bb.height));
+        const ox = (W - bb.width * scale) * 0.5 - bb.minX * scale;
+        const oy = (H - bb.height * scale) * 0.5 - bb.minY * scale;
+
+        // 1. Draw translucent ink mask pixels
+        if (plan.bin) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
+          const step = Math.max(1, Math.floor(1 / scale));
+          for (let y = bb.minY; y <= bb.maxY; y += step) {
+            const row = y * plan.w;
+            for (let x = bb.minX; x <= bb.maxX; x += step) {
+              if (plan.bin[row + x]) {
+                ctx.fillRect(ox + x * scale, oy + y * scale, Math.max(1.2, scale * step), Math.max(1.2, scale * step));
+              }
+            }
+          }
+        }
+
+        // 2. Draw tight ink bounding box
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.35)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(ox + bb.minX * scale, oy + bb.minY * scale, bb.width * scale, bb.height * scale);
+        ctx.setLineDash([]);
+
+        // 3. Draw Bezier strokes with direction arrows and stroke order numbers
+        plan.strokes.forEach((st, idx) => {
+          const color = PALETTE[idx % PALETTE.length];
+          const v = st.vertices;
+          const tin = st.inTangents;
+          const tout = st.outTangents;
+          if (!v || v.length < 2) return;
+
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ox + v[0][0] * scale, oy + v[0][1] * scale);
+          for (let i = 0; i < v.length - 1; i++) {
+            const p0 = v[i], p1 = v[i + 1];
+            const c1x = (p0[0] + tout[i][0]) * scale + ox;
+            const c1y = (p0[1] + tout[i][1]) * scale + oy;
+            const c2x = (p1[0] + tin[i + 1][0]) * scale + ox;
+            const c2y = (p1[1] + tin[i + 1][1]) * scale + oy;
+            ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ox + p1[0] * scale, oy + p1[1] * scale);
+          }
+          ctx.stroke();
+
+          // Draw RDP vertices
+          ctx.fillStyle = '#ffffff';
+          for (let i = 0; i < v.length; i++) {
+            ctx.beginPath();
+            ctx.arc(ox + v[i][0] * scale, oy + v[i][1] * scale, 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Direction arrow near midpoint
+          const midIdx = Math.min(v.length - 1, Math.max(1, Math.floor(v.length / 2)));
+          const a0 = v[midIdx - 1], a1 = v[midIdx];
+          const ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]);
+          const mx = ox + ((a0[0] + a1[0]) * 0.5) * scale;
+          const my = oy + ((a0[1] + a1[1]) * 0.5) * scale;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(mx + Math.cos(ang) * 6, my + Math.sin(ang) * 6);
+          ctx.lineTo(mx + Math.cos(ang + 2.5) * 6, my + Math.sin(ang + 2.5) * 6);
+          ctx.lineTo(mx + Math.cos(ang - 2.5) * 6, my + Math.sin(ang - 2.5) * 6);
+          ctx.closePath();
+          ctx.fill();
+
+          // Stroke order badge at start point
+          const sx = ox + v[0][0] * scale;
+          const sy = oy + v[0][1] * scale;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#08090a';
+          ctx.font = 'bold 9px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(idx + 1), sx, sy);
+          ctx.restore();
+        });
+      }
+
+      // 1. Render Multi-Font Gallery (Sans, Serif, Script)
+      function renderMultiFontGallery() {
+        const samples = [
+          { label: 'Sans-Serif (Arial)', family: 'ArialMT', text: 'SANTYPE iji' },
+          { label: 'Serif (Georgia)', family: 'Georgia', text: 'SANTYPE iji' },
+          { label: 'Script (Segoe Script)', family: 'SegoeScript', text: 'SanType iji' }
+        ];
+        const container = document.getElementById('multiFontGallery');
+        container.innerHTML = '';
+
+        samples.forEach(item => {
+          const plan = E.buildHandwritingPlan({
+            text: item.text,
+            family: item.family,
+            fontSize: 340,
+            smoothing: 2.2,
+            duration: 2.4,
+            penLift: 0.12,
+            deferDots: true,
+            keepBuffers: true
+          });
+
+          const card = document.createElement('div');
+          card.className = 'gallery-item';
+          card.innerHTML = `
+            <div class="gallery-title">
+              <span>${item.label}</span>
+              <span class="badge">${plan.strokes.length} Strokes</span>
+            </div>
+            <canvas width="460" height="190"></canvas>
+            <div class="stats-row">
+              <span class="stat-pill">Ink: ${plan.inkPixels}px</span>
+              <span class="stat-pill">Skel: ${plan.skeletonPixels}px</span>
+              <span class="stat-pill">AutoWidth: ${plan.autoStrokeWidth.toFixed(1)}px</span>
+              <span class="stat-pill">Pruned: ${plan.rawPolylines.length}&rarr;${plan.prunedPolylines.length}</span>
+            </div>
+          `;
+          container.appendChild(card);
+          drawSkeletonCard(card.querySelector('canvas'), plan);
+        });
+      }
+
+      // 2. Interactive Inspector + Write-On Animator
+      let currentPlan = null;
+      let previewMode = 'matte';
+      let animReqId = null;
+      let animStartWall = 0;
+
+      function renderAnimatedFrame(elapsedSec) {
+        const cv = document.getElementById('cvStageAnim');
+        const ctx = cv.getContext('2d');
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#0b0c0e';
+        ctx.fillRect(0, 0, W, H);
+
+        if (!currentPlan || !currentPlan.ok) return;
+        const bb = currentPlan.bbox;
+        const pad = 26;
+        const scale = Math.min((W - pad * 2) / Math.max(1, bb.width), (H - pad * 2) / Math.max(1, bb.height));
+        const ox = (W - bb.width * scale) * 0.5 - bb.minX * scale;
+        const oy = (H - bb.height * scale) * 0.5 - bb.minY * scale;
+
+        // Offscreen buffer for stroke reveal
+        const maskCv = document.createElement('canvas');
+        maskCv.width = W;
+        maskCv.height = H;
+        const mctx = maskCv.getContext('2d');
+        mctx.lineCap = 'round';
+        mctx.lineJoin = 'round';
+        mctx.strokeStyle = previewMode === 'matte' ? '#ffffff' : '#3b82f6';
+        mctx.lineWidth = previewMode === 'matte'
+          ? Math.max(4, currentPlan.autoStrokeWidth * scale)
+          : Math.max(3, currentPlan.autoStrokeWidth * scale * 0.55);
+
+        let penTip = null;
+        currentPlan.strokes.forEach(st => {
+          if (elapsedSec < st.start) return;
+          const dur = Math.max(0.0001, st.end - st.start);
+          const prog = Math.min(1, (elapsedSec - st.start) / dur);
+          const pts = st.polyline;
+          if (!pts || pts.length < 2) return;
+
+          // Compute cumulative length for exact partial segment drawing
+          const segLens = [];
+          let totalL = 0;
+          for (let i = 1; i < pts.length; i++) {
+            const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            segLens.push(l);
+            totalL += l;
+          }
+          const targetL = totalL * prog;
+          let acc = 0;
+
+          mctx.beginPath();
+          mctx.moveTo(ox + pts[0][0] * scale, oy + pts[0][1] * scale);
+          for (let i = 0; i < segLens.length; i++) {
+            const sl = segLens[i];
+            if (acc + sl <= targetL || prog >= 0.999) {
+              const px = ox + pts[i + 1][0] * scale;
+              const py = oy + pts[i + 1][1] * scale;
+              mctx.lineTo(px, py);
+              penTip = [px, py];
+              acc += sl;
+            } else {
+              const rem = (targetL - acc) / Math.max(0.0001, sl);
+              const px = ox + (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * rem) * scale;
+              const py = oy + (pts[i][1] + (pts[i + 1][1] - pts[i][1]) * rem) * scale;
+              mctx.lineTo(px, py);
+              penTip = [px, py];
+              break;
+            }
+          }
+          mctx.stroke();
+        });
+
+        if (previewMode === 'matte' && currentPlan.bin) {
+          // Draw original font silhouette & composite with destination-in
+          const textCv = document.createElement('canvas');
+          textCv.width = W;
+          textCv.height = H;
+          const tctx = textCv.getContext('2d');
+          tctx.fillStyle = '#f0f2f5';
+          for (let y = bb.minY; y <= bb.maxY; y++) {
+            const row = y * currentPlan.w;
+            for (let x = bb.minX; x <= bb.maxX; x++) {
+              if (currentPlan.bin[row + x]) {
+                tctx.fillRect(ox + x * scale, oy + y * scale, Math.ceil(scale + 0.5), Math.ceil(scale + 0.5));
+              }
+            }
+          }
+          tctx.globalCompositeOperation = 'destination-in';
+          tctx.drawImage(maskCv, 0, 0);
+          ctx.drawImage(textCv, 0, 0);
+        } else {
+          ctx.drawImage(maskCv, 0, 0);
+        }
+
+        // Draw active pen nib indicator
+        if (penTip && elapsedSec < Number(document.getElementById('rngDur').value)) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(penTip[0], penTip[1], 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function startAnimationLoop() {
+        if (animReqId) cancelAnimationFrame(animReqId);
+        const totalDur = Number(document.getElementById('rngDur').value) || 2.4;
+        animStartWall = performance.now();
+
+        function tick(now) {
+          const elapsed = (now - animStartWall) / 1000;
+          renderAnimatedFrame(Math.min(totalDur, elapsed));
+          if (elapsed < totalDur + 0.15) {
+            animReqId = requestAnimationFrame(tick);
+          }
+        }
+        animReqId = requestAnimationFrame(tick);
+      }
+
+      function rebuildInteractive() {
+        const text = document.getElementById('inpText').value;
+        const family = document.getElementById('selFont').value;
+        const fontSize = Number(document.getElementById('rngSize').value);
+        const smoothing = Number(document.getElementById('rngEps').value);
+        const duration = Number(document.getElementById('rngDur').value);
+        const penLift = Number(document.getElementById('rngLift').value) / 100;
+        const connected = document.getElementById('chkConnected').checked;
+        const deferDots = document.getElementById('chkDeferDots').checked;
+
+        document.getElementById('lblSize').textContent = fontSize;
+        document.getElementById('lblEps').textContent = smoothing.toFixed(1);
+        document.getElementById('lblDur').textContent = duration.toFixed(1);
+        document.getElementById('lblLift').textContent = Math.round(penLift * 100);
+
+        currentPlan = E.buildHandwritingPlan({
+          text,
+          family,
+          fontSize,
+          smoothing,
+          duration,
+          penLift,
+          connected,
+          deferDots,
+          keepBuffers: true
+        });
+
+        const warnBox = document.getElementById('fontWarnBox');
+        if (currentPlan.warning) {
+          warnBox.style.display = 'block';
+          warnBox.textContent = '⚠ ' + currentPlan.warning;
+        } else {
+          warnBox.style.display = 'none';
+        }
+
+        drawSkeletonCard(document.getElementById('cvStageSkeleton'), currentPlan);
+
+        const statsEl = document.getElementById('inspectorStats');
+        const dotCount = currentPlan.strokes.filter(s => s.isDot).length;
+        statsEl.innerHTML = [
+          `<span class="stat-pill">Resolved Family: "${currentPlan.fontInfo.family}" (${currentPlan.fontInfo.weight})</span>`,
+          `<span class="stat-pill">Strokes: ${currentPlan.strokes.length} (${dotCount} i/j dots)</span>`,
+          `<span class="stat-pill">Raw Traces: ${currentPlan.rawPolylines ? currentPlan.rawPolylines.length : 0} &rarr; Pruned: ${currentPlan.prunedPolylines ? currentPlan.prunedPolylines.length : 0}</span>`,
+          `<span class="stat-pill">Ink Pixels: ${currentPlan.inkPixels}</span>`,
+          `<span class="stat-pill">Skeleton Pixels: ${currentPlan.skeletonPixels}</span>`,
+          `<span class="stat-pill">Auto Matte Width: ${currentPlan.autoStrokeWidth.toFixed(2)} px</span>`,
+          `<span class="stat-pill">BBox: [${currentPlan.bbox.minX}, ${currentPlan.bbox.minY}] ${currentPlan.bbox.width}&times;${currentPlan.bbox.height}</span>`
+        ].join('');
+
+        startAnimationLoop();
+      }
+
+      ['inpText', 'selFont', 'rngSize', 'rngEps', 'rngDur', 'rngLift', 'chkConnected', 'chkDeferDots'].forEach(id => {
+        document.getElementById(id).addEventListener('input', rebuildInteractive);
+        document.getElementById(id).addEventListener('change', rebuildInteractive);
+      });
+
+      document.getElementById('btnReplayAnim').addEventListener('click', startAnimationLoop);
+      document.getElementById('btnToggleMode').addEventListener('click', function () {
+        previewMode = previewMode === 'matte' ? 'stroke' : 'matte';
+        this.textContent = 'Mode: ' + (previewMode === 'matte' ? 'Matte on Text' : 'Stroke Only');
+        startAnimationLoop();
+      });
+
+      renderMultiFontGallery();
+      rebuildInteractive();
+    })();
+  </script>
+</body>
+</html>

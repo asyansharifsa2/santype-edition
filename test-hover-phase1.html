@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>SANTYPE — Hover Reactive Text (Fase 1 Testbench: textIndex, Bake cx/cy & Show Character Centers)</title>
+  <style>
+    :root {
+      --bg: #101112;
+      --card: #16181a;
+      --border: #26292e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3B82F6;
+      --warn: #f59e0b;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Inter, system-ui, sans-serif;
+      font-size: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+    .sub { color: var(--muted); margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: #0c0d0e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button.secondary {
+      background: #23272e;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    canvas {
+      width: 100%;
+      height: 320px;
+      background: #0b0c0d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: crosshair;
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      font-family: Consolas, monospace;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    pre {
+      background: #0b0c0d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 8px 0 0;
+      color: #d1d5db;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: var(--ok); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+  </style>
+</head>
+<body>
+  <h1>SANTYPE EDITION — Hover Reactive Text (Fase 1 Testbench)</h1>
+  <div class="sub">Verifikasi perilaku <code>textIndex</code> ("ab cd\refg"), pipeline bake <code>cx[] / cy[]</code>, & visualisasi "Show Character Centers".</div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>1. Input Layer & Bake Settings</h2>
+        <label>Teks Uji (Gunakan Enter untuk multi-baris / \r)</label>
+        <textarea id="inp-text" rows="3">ab cd&#10;efg</textarea>
+
+        <div class="row">
+          <div style="flex:1">
+            <label>Font Family</label>
+            <select id="inp-font">
+              <option value="Segoe UI">Segoe UI</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Impact">Impact</option>
+              <option value="Consolas">Consolas</option>
+              <option value="Segoe Script">Segoe Script (Handwriting)</option>
+            </select>
+          </div>
+          <div style="width:90px">
+            <label>Font Size</label>
+            <input type="number" id="inp-size" value="72" min="16" max="160" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="flex:1">
+            <label>Justification</label>
+            <select id="inp-align">
+              <option value="left">Left Align</option>
+              <option value="center" selected>Center Align</option>
+              <option value="right">Right Align</option>
+            </select>
+          </div>
+          <div style="width:110px">
+            <label>Tracking (1/1000 em)</label>
+            <input type="number" id="inp-tracking" value="0" step="10" />
+          </div>
+        </div>
+
+        <label>Expression Selector "Based On" Mode</label>
+        <select id="inp-basedon">
+          <option value="characters" selected>Characters (1) — Spasi dihitung, \r dilewati</option>
+          <option value="characters_excluding_spaces">Characters Excluding Spaces (2) — Spasi & \r dilewati</option>
+        </select>
+
+        <div class="row" style="margin-top:14px">
+          <button id="btn-rebake">Re-bake cx[] / cy[]</button>
+          <button id="btn-centers" class="secondary">Toggle Character Centers</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Simulasi Kursor Hover (Preview Rumus)</h2>
+        <label>Radius (px): <span id="lbl-r">160</span></label>
+        <input type="range" id="inp-r" min="40" max="360" value="160" style="width:100%" />
+
+        <label>Softness (%): <span id="lbl-soft">65</span>%</label>
+        <input type="range" id="inp-soft" min="5" max="100" value="65" style="width:100%" />
+
+        <label>Lift Y (px): <span id="lbl-lift">-32</span></label>
+        <input type="range" id="inp-lift" min="-90" max="60" value="-32" style="width:100%" />
+
+        <label>Scale (%): <span id="lbl-scale">135</span>%</label>
+        <input type="range" id="inp-scale" min="60" max="200" value="135" style="width:100%" />
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>3. Visualisasi Canvas: Show Character Centers & Hover Distance</h2>
+        <canvas id="cv-preview" width="820" height="320"></canvas>
+        <div class="row" style="justify-content:space-between; font-size:12px; color:var(--muted)">
+          <span>Gerakkan mouse di atas canvas untuk menguji rumus <code>influence(d, R, softness)</code>.</span>
+          <span>Titik Biru = Karakter Terlihat | Titik Kuning = Spasi | Kotak Putus = <code>sourceRectAtTime</code></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Tabel Verifikasi <code>textIndex</code> & Koordinat Baked (<code>cx[]</code>, <code>cy[]</code>)</h2>
+        <div id="summary-badges" style="margin-bottom:8px"></div>
+        <div style="max-height:220px; overflow-y:auto">
+          <table id="tbl-indices">
+            <thead>
+              <tr>
+                <th>Raw Idx</th>
+                <th>Char</th>
+                <th>Baris</th>
+                <th>textIndex (Chars=1)</th>
+                <th>textIndex (NoSpace=2)</th>
+                <th>cxPx (Canvas)</th>
+                <th>Baked cx (Layer)</th>
+                <th>Baked cy (Layer)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <pre id="out-baked-code"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/hoverTextEngine.js"></script>
+  <script>
+    (function () {
+      var cv = document.getElementById("cv-preview");
+      var ctx = cv.getContext("2d");
+      var showCenters = true;
+      var cursor = { x: 410, y: 160, active: false };
+      var trail = [];
+      var currentBaked = null;
+
+      function getOpts() {
+        return {
+          text: document.getElementById("inp-text").value,
+          font: document.getElementById("inp-font").value,
+          fontFamily: document.getElementById("inp-font").value,
+          fontSize: Number(document.getElementById("inp-size").value) || 72,
+          align: document.getElementById("inp-align").value,
+          tracking: Number(document.getElementById("inp-tracking").value) || 0,
+          basedOn: document.getElementById("inp-basedon").value,
+          R: Number(document.getElementById("inp-r").value) || 160,
+          softness: (Number(document.getElementById("inp-soft").value) || 65) / 100,
+          liftY: Number(document.getElementById("inp-lift").value) || -32,
+          scale: Number(document.getElementById("inp-scale").value) || 135
+        };
+      }
+
+      function rebake() {
+        var o = getOpts();
+        var measured = SANT_HoverTextEngine.measureCharacterPositionsPx(o.text, {
+          font: o.font,
+          fontFamily: o.fontFamily,
+          fontSize: o.fontSize,
+          tracking: o.tracking
+        });
+
+        // Simulasikan sourceRectAtTime(txt.inPoint, false) seperti di After Effects
+        var totalW = Math.max(10, measured.maxLineWidthPx);
+        var totalH = Math.max(10, measured.lineCount * o.fontSize * 1.18);
+        var rectLeft = (o.align === "center") ? (-totalW / 2) : (o.align === "right" ? -totalW : 0);
+        var rectTop = -o.fontSize * 0.85;
+
+        var fakeSourceRect = {
+          left: rectLeft,
+          top: rectTop,
+          width: totalW,
+          height: totalH
+        };
+
+        currentBaked = SANT_HoverTextEngine.bakeCharacterCenters(
+          measured,
+          fakeSourceRect,
+          o.align,
+          o.basedOn
+        );
+
+        renderTable(o.text, currentBaked);
+      }
+
+      function renderTable(rawText, baked) {
+        var ver = SANT_HoverTextEngine.verifyTextIndexMapping(rawText);
+        document.getElementById("summary-badges").innerHTML =
+          '<span class="badge badge-ok">Jumlah Baris: ' + ver.lineCount + '</span> ' +
+          '<span class="badge badge-ok">textTotal (Characters=1): ' + ver.textTotal_characters + '</span> ' +
+          '<span class="badge badge-ok">textTotal (Excluding Spaces=2): ' + ver.textTotal_excludingSpaces + '</span>';
+
+        var tbody = document.querySelector("#tbl-indices tbody");
+        tbody.innerHTML = "";
+        var charPtr = 0;
+
+        for (var i = 0; i < ver.entries.length; i++) {
+          var e = ver.entries[i];
+          var bChar = (!e.isLineBreak && baked.characters[charPtr]) ? baked.characters[charPtr++] : null;
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + e.rawIndex + "</td>" +
+            "<td>" + (e.isLineBreak ? '<span style="color:#f59e0b">\\r (Line Break)</span>' : (e.isSpace ? '<span style="color:#9ca3af">[spasi]</span>' : e.char)) + "</td>" +
+            "<td>" + e.lineIndex + "</td>" +
+            "<td>" + (e.textIndex_characters !== null ? e.textIndex_characters : "—") + "</td>" +
+            "<td>" + (e.textIndex_excludingSpaces !== null ? e.textIndex_excludingSpaces : "—") + "</td>" +
+            "<td>" + (bChar ? bChar.cxPx : "—") + "</td>" +
+            "<td>" + (bChar ? bChar.cx : "—") + "</td>" +
+            "<td>" + (bChar ? bChar.cy : "—") + "</td>";
+          tbody.appendChild(tr);
+        }
+
+        document.getElementById("out-baked-code").textContent =
+          "// Konstanta hasil bake yang ditulis ke Expression Selector After Effects:\n" +
+          "var cx = [" + baked.cx.join(", ") + "];\n" +
+          "var cy = [" + baked.cy.join(", ") + "];";
+      }
+
+      function drawFrame() {
+        var o = getOpts();
+        document.getElementById("lbl-r").textContent = o.R;
+        document.getElementById("lbl-soft").textContent = Math.round(o.softness * 100);
+        document.getElementById("lbl-lift").textContent = o.liftY;
+        document.getElementById("lbl-scale").textContent = o.scale;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        if (!currentBaked) {
+          requestAnimationFrame(drawFrame);
+          return;
+        }
+
+        // Titik anchor layer di tengah canvas
+        var originX = (o.align === "center") ? (cv.width / 2) : (o.align === "right" ? (cv.width - 120) : 120);
+        var originY = cv.height / 2 - ((currentBaked.lineCount - 1) * o.fontSize * 0.45);
+
+        // Konversi posisi kursor canvas ke ruang koordinat layer
+        var cpLayer = { x: cursor.x - originX, y: cursor.y - originY };
+        trail.unshift({ x: cpLayer.x, y: cpLayer.y });
+        if (trail.length > 9) trail.pop();
+
+        // 1. Gambar kotak sourceRectAtTime jika showCenters aktif
+        if (showCenters && currentBaked.sourceRect) {
+          var sr = currentBaked.sourceRect;
+          ctx.save();
+          ctx.strokeStyle = "rgba(59, 130, 246, 0.4)";
+          ctx.setLineDash([5, 5]);
+          ctx.strokeRect(originX + sr.left, originY + sr.top, sr.width, sr.height);
+          ctx.restore();
+        }
+
+        // 2. Gambar tiap karakter beserta efek hover + titik pusat cx/cy
+        ctx.font = o.fontSize + 'px "' + o.fontFamily + '", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (var i = 0; i < currentBaked.characters.length; i++) {
+          var ch = currentBaked.characters[i];
+          var infl = cursor.active
+            ? SANT_HoverTextEngine.evaluateCharacterInfluence(ch.cx, ch.cy, trail, o.R, o.softness, 0.25, 8)
+            : 0;
+
+          var drawX = originX + ch.cx;
+          var drawY = originY + ch.cy + (o.liftY * infl);
+          var sc = 1 + ((o.scale - 100) / 100) * infl;
+
+          if (!ch.isSpace) {
+            ctx.save();
+            ctx.translate(drawX, drawY);
+            ctx.scale(sc, sc);
+            // Interpolasi warna putih -> biru aksen saat ter-hover
+            var rCol = Math.round(243 + (59 - 243) * infl);
+            var gCol = Math.round(244 + (130 - 244) * infl);
+            var bCol = Math.round(246 + (246 - 246) * infl);
+            ctx.fillStyle = "rgb(" + rCol + "," + gCol + "," + bCol + ")";
+            ctx.fillText(ch.char, 0, 0);
+            ctx.restore();
+          }
+
+          if (showCenters) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(originX + ch.cx, originY + ch.cy, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = ch.isSpace ? "#f59e0b" : "#3B82F6";
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // 3. Gambar Guide Lingkaran Radius Hover
+        if (cursor.active) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cursor.x, cursor.y, o.R, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(59, 130, 246, 0.75)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          var innerR = o.R * (1 - o.softness);
+          if (innerR > 2) {
+            ctx.beginPath();
+            ctx.arc(cursor.x, cursor.y, innerR, 0, Math.PI * 2);
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = "rgba(59, 130, 246, 0.35)";
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      cv.addEventListener("mousemove", function (e) {
+        var r = cv.getBoundingClientRect();
+        cursor.x = (e.clientX - r.left) * (cv.width / r.width);
+        cursor.y = (e.clientY - r.top) * (cv.height / r.height);
+        cursor.active = true;
+      });
+      cv.addEventListener("mouseleave", function () {
+        cursor.active = false;
+      });
+
+      ["inp-text", "inp-font", "inp-size", "inp-align", "inp-tracking", "inp-basedon"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", rebake);
+        document.getElementById(id).addEventListener("change", rebake);
+      });
+      document.getElementById("btn-rebake").addEventListener("click", rebake);
+      document.getElementById("btn-centers").addEventListener("click", function () {
+        showCenters = !showCenters;
+      });
+
+      rebake();
+      requestAnimationFrame(drawFrame);
+    })();
+  </script>
+</body>
+</html>

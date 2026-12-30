@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "While 100% native .aep output for client handoffs is huge for our studio, I never buy a Gumroad CEP plugin sight unseen without inspecting a sample .aep file, watching a full technical walkthrough, and confirming the panel comes with a signed ZXP/installer so our artists don't have to hack PlayerDebugMode across macOS and Windows workstations.",
+  "objection": "Unsigned CEP panels are annoying to deploy across studio machines if PlayerDebugMode isn't set, and there is no downloadable sample .aep or full walkthrough linked in the pitch.",
+  "would_change_my_mind": "Provide a code-signed ZXP installer (compatible with Anastasiy's Extension Manager or Aescripts manager), a 5-minute unedited workflow walkthrough, and a free sample .aep to inspect expression cleanliness.",
+  "price_too_cheap": 25,
+  "price_cheap": 39,
+  "price_expensive": 69,
+  "price_too_expensive": 99
+}

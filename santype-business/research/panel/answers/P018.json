@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I appreciate that SANTYPE outputs 100% native AE expressions and shape layers, which aligns with my strict native-only .aep standards. However, I already use TextEvo 2 alongside my own saved library of native expression presets for lower-thirds, and Premiere Pro already handles my offline transcriptions natively, so I don't feel enough urgency to switch my daily workflow right now.",
+  "objection": "I already use TextEvo 2 and native Premiere Pro captions for 90% of my daily work, so paying $29–$49 feels redundant unless I get a client brief specifically demanding centerline handwriting or proximity hover text.",
+  "would_change_my_mind": "A side-by-side comparison showing how SANTYPE's multi-rule text animator and auto-sizing boxes cut setup time in half compared to TextEvo 2 + manual sourceRectAtTime() expressions, or a free lite version to try in my daily workflow.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 45,
+  "price_too_expensive": 65
+}

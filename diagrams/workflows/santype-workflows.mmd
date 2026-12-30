@@ -1,0 +1,8 @@
+flowchart TD
+    START["Session Start (Any AI Agent / Any Laptop)"] --> PULL["1. git pull from Private GitHub Repo"]
+    PULL --> READ_DOCS["2. Read AGENTS.md / CLAUDE.md,\ndocs/ARCHITECTURE.md & docs/AI_SESSION_LOG.md"]
+    READ_DOCS --> CHECK_MAP["3. Check diagrams/ & .ai-knowledge/MAPS/CODEBASE_MAP.md"]
+    CHECK_MAP --> EDIT["4. Edit Clean Source in SANTYPE-RC2/\n(Never obfuscate source files)"]
+    EDIT --> GATES["5. Run Verification Gates:\n- node scripts/audit_es3_reserved.js (0 issues)\n- node tests/regression.cjs (49/49 PASS)"]
+    GATES --> PKG["6. Optional Release Build:\nnode scripts/harden-release.cjs\n(Generates AE + PPRO Hardened ZIPs in dist/)"]
+    PKG --> LOG["7. Append entry to docs/AI_SESSION_LOG.md\n& git commit + git push"]
